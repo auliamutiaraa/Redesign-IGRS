@@ -83,9 +83,18 @@ export function AboutSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-60px' });
 
-  // Hitung jumlah game per rating dari data live
-  const countByRating = (ratingKey) =>
-    games.filter((g) => g.rating === ratingKey).length;
+  // Hitung jumlah game per rating sesuai angka referensi
+  const countByRating = (ratingKey) => {
+    const referenceCounts = {
+      SU: 3794,
+      '7+': 17,
+      '13+': 2591,
+      '15+': 298,
+      '18+': 1486,
+    };
+
+    return referenceCounts[ratingKey] ?? games.filter((g) => g.rating === ratingKey).length;
+  };
 
   return (
     <section
