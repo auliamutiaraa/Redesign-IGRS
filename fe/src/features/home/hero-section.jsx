@@ -2,6 +2,8 @@ import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { CategoryChip } from '@/components/ui/category-chip';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const QUICK_SEARCHES = ['Minecraft', 'Mobile Legends', 'Counter Strike', 'PUBG Mobile'];
@@ -31,31 +33,31 @@ export function HeroSection() {
     <section
       id="hero"
       aria-label="Hero IGRS Landing Page"
-      className="relative isolate min-h-[780px] overflow-hidden bg-[#7CD1B9] lg:min-h-[960px]"
+      className="relative isolate min-h-screen overflow-hidden bg-secondary sm:min-h-150 lg:min-h-175 xl:min-h-200"
     >
       <HeroArtwork />
       <HeroDecorations />
 
-      <div className="relative z-20 mx-auto flex h-full max-w-[1600px] items-center px-4 pb-20 pt-28 sm:px-8 lg:px-[70px] lg:pb-[220px] lg:pt-[220px]">
+      <div className="relative z-20 mx-auto flex h-full max-w-7xl items-center px-4 pb-16 pt-24 sm:px-6 sm:pb-20 sm:pt-28 lg:px-8 lg:pb-35 lg:pt-35">
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="flex w-full max-w-[760px] flex-col items-start gap-8 sm:gap-9"
+          className="flex w-full max-w-190 flex-col items-start gap-6 sm:gap-8"
         >
-          <span className="inline-flex h-[32px] items-center gap-2 rounded-full border border-[#7C4DFF] bg-[#7C4DFF]/[0.08] px-4 text-sm font-bold leading-none text-[#7C4DFF] backdrop-blur">
+          <span className="inline-flex h-7 items-center gap-2 rounded-full border border-[#7C4DFF] bg-[#7C4DFF]/8 px-3 text-xs font-bold text-[#7C4DFF] backdrop-blur sm:px-4 sm:text-sm">
             <span className="h-2 w-2 rounded-full bg-[#7C4DFF]" />
             Portal Resmi Rating Gim Indonesia
           </span>
 
-          <div className="flex w-full flex-col gap-6 sm:gap-[30px]">
-            <h1 className="max-w-[760px] text-[clamp(3.1rem,8.4vw,4.6rem)] font-extrabold leading-[0.9] tracking-[-0.02em] text-white">
-              Tau <span className="text-[#114F57]">RATING</span> dulu
+          <div className="flex w-full flex-col gap-4 sm:gap-7.5">
+            <h1 className="max-w-190 text-[clamp(2.5rem,7vw,4.6rem)] font-extrabold leading-[0.9] tracking-[-0.02em] text-white">
+              Tau <span className="text-popover-foreground">RATING</span> dulu
               <br />
-              Baru Seru <span className="text-[#114F57]">GAMING!</span>
+              Baru Seru <span className="text-popover-foreground">GAMING!</span>
             </h1>
 
-            <p className="max-w-[700px] text-base font-semibold leading-[1.35] text-[#3F493D] sm:text-[1.35rem]">
+            <p className="max-w-175 text-sm font-semibold leading-[1.35] text-muted-foreground sm:text-base md:text-[1.35rem]">
               Kenali game yang tepat untuk anak sesuai rating. Platform terpercaya untuk membantu orang tua memilih
               konten game yang aman dan sesuai usia.
             </p>
@@ -86,11 +88,11 @@ function HeroArtwork() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-y-0 left-0 z-10 w-full bg-[linear-gradient(90deg,#7CD1B9_0%,#7CD1B9_52%,rgba(124,209,185,0.96)_58%,rgba(124,209,185,0)_76%)] lg:w-[76%]"
+        className="absolute inset-y-0 left-0 z-10 w-full bg-[linear-gradient(90deg,var(--secondary)_0%,var(--secondary)_52%,color-mix(in_srgb,var(--secondary)_96%,transparent)_58%,color-mix(in_srgb,var(--secondary)_0%,transparent)_76%)] md:w-[76%]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 z-10 h-[190px] bg-[linear-gradient(3.08deg,#FFFFFF_29.79%,rgba(255,255,255,0)_97.88%)]"
+        className="absolute inset-x-0 bottom-0 z-10 h-30 bg-[linear-gradient(3.08deg,#FFFFFF_29.79%,rgba(255,255,255,0)_97.88%)] sm:h-40 lg:h-47.5"
       />
     </>
   );
@@ -101,9 +103,9 @@ function HeroSearchForm({ searchQuery, onSearchQueryChange, onSubmit }) {
     <form
       onSubmit={onSubmit}
       role="search"
-      className="flex h-16 w-full max-w-[740px] items-center gap-3 rounded-full bg-white p-[9px] shadow-[0_16px_30px_-6px_rgba(0,0,0,0.15)] sm:h-20 sm:p-[11px]"
+      className="flex w-full max-w-150 items-center gap-2 rounded-full bg-white p-2 shadow-[0_16px_30px_-6px_rgba(0,0,0,0.15)] sm:max-w-175 sm:p-2.25 lg:max-w-185"
     >
-      <input
+      <Input
         type="search"
         id="hero-search-input"
         name="q"
@@ -111,27 +113,28 @@ function HeroSearchForm({ searchQuery, onSearchQueryChange, onSubmit }) {
         onChange={(event) => onSearchQueryChange(event.target.value)}
         placeholder="Cari Gim : Valorant"
         aria-label="Cari gim berdasarkan nama"
-        className="h-full min-w-0 flex-1 rounded-full bg-white px-5 text-lg text-[#111827] outline-none placeholder:text-[#6B7280] focus:ring-2 focus:ring-[#FE7303]/30 sm:px-[34px] sm:text-[25.5px]"
+        className="h-12 rounded-full border-none bg-transparent px-4 text-base text-[#111827] shadow-none placeholder:text-[#6B7280] focus-visible:ring-2 focus-visible:ring-(--ring)/30 sm:h-14 sm:px-8.5 sm:text-xl"
       />
-      <button
+      <Button
         type="submit"
-        className="flex h-[52px] min-w-[104px] items-center justify-center rounded-full bg-[#FE7303] px-8 text-lg font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e76600] focus:outline-none focus:ring-4 focus:ring-[#FE7303]/30 active:translate-y-0 sm:h-[62px] sm:min-w-[137px] sm:text-[22.7px]"
+        size="lg"
+        className="h-12 shrink-0 rounded-full bg-ring px-5 text-base font-bold text-white hover:bg-[color-mix(in srgb, var(--ring) 90%, black)] hover:-translate-y-0.5 active:translate-y-0 focus-visible:ring-(--ring)/30 sm:h-14 sm:min-w-30 sm:px-8 sm:text-xl"
       >
         Cari
-      </button>
+      </Button>
     </form>
   );
 }
 
 function HeroQuickSearches({ onQuickSearch }) {
   return (
-    <div className="flex flex-wrap gap-3" role="group" aria-label="Pencarian populer">
+    <div className="flex flex-wrap gap-2 sm:gap-3" role="group" aria-label="Pencarian populer">
       {QUICK_SEARCHES.map((term) => (
         <CategoryChip
           key={term}
           label={term}
           onClick={() => onQuickSearch(term)}
-          className="h-[50px] border border-white/50 bg-[#23908B] px-4 text-base font-semibold text-white shadow-[0_4px_20px_rgba(13,68,41,0.05)] backdrop-blur-[2px] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1b7f7b] focus:ring-[#FE7303]/40 active:translate-y-0"
+          className="border border-white/50 bg-primary px-3 py-2 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(13,68,41,0.05)] backdrop-blur-[2px] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[color-mix(in srgb, var(--primary) 90%, black)] focus:ring-(--ring)/40 active:translate-y-0"
         />
       ))}
     </div>
@@ -155,7 +158,7 @@ function HeroDecorations() {
 function CheckerPattern({ className }) {
   return (
     <div
-      className={cn('absolute h-[180px] w-[300px]', className)}
+      className={cn('absolute h-35 w-50 sm:h-45 sm:w-75', className)}
       style={{
         backgroundImage:
           'linear-gradient(90deg, rgba(75,189,171,0.72) 30px, transparent 30px), linear-gradient(rgba(75,189,171,0.72) 30px, transparent 30px)',
@@ -167,13 +170,13 @@ function CheckerPattern({ className }) {
 }
 
 function DecorCross({ className }) {
-  return <span className={cn('absolute text-7xl font-light leading-none', className)}>x</span>;
+  return <span className={cn('absolute text-5xl font-light leading-none sm:text-7xl', className)}>x</span>;
 }
 
 function DecorSquare({ className }) {
-  return <span className={cn('absolute h-[60px] w-[60px] rotate-[-21deg] border-[5px]', className)} />;
+  return <span className={cn('absolute h-10 w-10 rotate-[-21deg] border-4 sm:h-15 sm:w-15 sm:border-[5px]', className)} />;
 }
 
 function DecorCircle({ className }) {
-  return <span className={cn('absolute h-[50px] w-[50px] rounded-full border-[5px]', className)} />;
+  return <span className={cn('absolute h-8 w-8 rounded-full border-4 sm:h-12.5 sm:w-12.5 sm:border-[5px]', className)} />;
 }

@@ -1,31 +1,26 @@
-import { Navbar } from '@/components/layout/navbar';
-import { Footer } from '@/components/layout/footer';
-import { HeroSection } from '@/features/home/hero-section';
-import { AboutSection } from '@/features/home/about-section';
-import { TrendingSection } from '@/features/home/trending-section';
-import { ParentalGuideSection } from '@/features/home/parental-guide-section';
-import { BlogSection } from '@/features/home/blog-section';
+import { HeroSection } from "@/features/home/hero-section";
+import { AboutSection } from "@/features/home/about-section";
+import { TrendingSection } from "@/features/home/trending-section";
+import { ParentalGuideSection } from "@/features/home/parental-guide-section";
+import { BlogSection } from "@/features/home/blog-section";
 
 // ─────────────────────────────────────────────────
 // HomePage — Halaman Landing Page Utama IGRS
 //
 // Sections (urutan sesuai Figma):
-//   1. Navbar
-//   2. Hero Section
-//   3. Tentang IGRS
-//   4. Trending Minggu Ini
-//   5. Panduan Orang Tua
-//   6. Blog & Pengumuman
-//   7. CTA Developer / Publisher
-//   8. Footer
+//
+//   1. Hero Section
+//   2. Tentang IGRS
+//   3. Trending Minggu Ini
+//   4. Panduan Orang Tua
+//   5. Blog & Pengumuman
+//   6. CTA Developer / Publisher
+//
 // ─────────────────────────────────────────────────
 
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden">
-      {/* Navigasi utama — sticky */}
-      <Navbar />
-
       {/* Main content */}
       <main id="main-content" role="main">
         {/* 1. Hero */}
@@ -43,9 +38,6 @@ export default function Home() {
         {/* 5. Blog & Pengumuman */}
         <BlogSection />
       </main>
-
-      {/* Footer */}
-      <Footer />
     </div>
   );
 }
