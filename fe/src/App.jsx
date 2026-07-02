@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import LoginPage from "@/pages/login-page";
 import Dashboard from "@/pages/dashboard";
+import Games from "@/pages/games";
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/games" element={<Games />} />
             <Route path="/dashboard/*" element={<Dashboard />} />
           </Routes>
         </TooltipProvider>

@@ -4,28 +4,29 @@ import { ChevronRight, Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '@/data/home-data';
 import { cn } from '@/lib/utils';
 
+const DARK_BG_PATHS = ['/'];
 const ACTIVE_GREEN = '#00C950';
+const ACTIVE_TEAL = '#23908B';
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const isDarkBg = DARK_BG_PATHS.includes(location.pathname);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 48);
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
-
-    return () => {
-      document.body.style.overflow = '';
-    };
+    return () => { document.body.style.overflow = ''; };
   }, [isMobileMenuOpen]);
+
+  const showScrolled = !isDarkBg || isScrolled;
 
   return (
     <>
@@ -33,34 +34,34 @@ export function Navbar() {
         role="banner"
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-          isScrolled ? 'bg-white/92 shadow-sm backdrop-blur-xl' : 'bg-transparent',
+          showScrolled ? 'bg-white/92 shadow-sm backdrop-blur-xl' : 'bg-transparent',
         )}
       >
-        <div className="mx-auto grid h-[76px] w-full max-w-[1728px] grid-cols-[1fr_auto] items-center px-5 sm:px-8 lg:h-[134px] lg:grid-cols-[260px_1fr_280px] lg:px-[43px]">
+        <div className="mx-auto flex h-[64px] w-full max-w-[1728px] items-center justify-between lg:h-[104px]" style={{ paddingLeft: 'clamp(1rem, 2.5vw, 32px)', paddingRight: 'clamp(1rem, 4vw, 48px)' }}>
           <Link
             to="/"
             aria-label="IGRS - Halaman Utama"
-            className="group inline-flex w-fit items-center"
+            className="inline-flex w-fit items-center"
           >
             <img
-              src={isScrolled ? '/images/icons/igrs-logo lkp htm.svg' : '/images/icons/igrs-logo lkp pth.svg'}
+              src="/images/logo/logo.png"
               alt="Logo IGRS"
-              className="h-[42px] w-auto transition-transform duration-200 group-hover:scale-[1.03] lg:h-[65px]"
+              className="h-[34px] w-auto transition-transform duration-200 hover:scale-[1.03] lg:h-[48px]"
             />
           </Link>
 
           <nav
             role="navigation"
             aria-label="Navigasi utama"
-            className="hidden items-center justify-center lg:flex"
+            className="hidden items-center lg:flex"
           >
-            <div className="flex items-center gap-8 xl:gap-[45px]">
+            <div className="flex items-center" style={{ gap: '32px' }}>
               {NAV_LINKS.map((link) => (
                 <NavLink
                   key={link.path}
                   to={link.path}
                   isActive={location.pathname === link.path}
-                  isScrolled={isScrolled}
+                  showScrolled={showScrolled}
                 >
                   {link.label}
                 </NavLink>
@@ -72,8 +73,8 @@ export function Navbar() {
             <Link
               to="/login"
               className={cn(
-                'hidden h-[52px] items-center justify-center rounded-full border px-[23px] text-xl font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex xl:text-2xl',
-                isScrolled
+                'hidden h-[44px] min-w-[108px] items-center justify-center rounded-full border px-4 text-base font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex xl:text-lg',
+                showScrolled
                   ? 'border-[#034238]/25 text-[#034238] hover:bg-[#034238]/5'
                   : 'border-white text-white hover:bg-white/10',
               )}
@@ -84,8 +85,8 @@ export function Navbar() {
             <Link
               to="/login"
               className={cn(
-                'hidden h-[52px] items-center justify-center rounded-full px-[38px] text-xl font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex xl:text-2xl',
-                isScrolled
+                'hidden h-[44px] min-w-[108px] items-center justify-center rounded-full px-4 text-base font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex xl:text-lg',
+                showScrolled
                   ? 'bg-[#034238] text-white hover:bg-[#062f29]'
                   : 'bg-white text-[#034238] hover:bg-white/90',
               )}
@@ -101,7 +102,7 @@ export function Navbar() {
               aria-controls="mobile-nav-menu"
               className={cn(
                 'flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden',
-                isScrolled
+                showScrolled
                   ? 'border-[#034238]/20 text-[#034238] hover:bg-[#034238]/5'
                   : 'border-white/50 text-white hover:bg-white/10',
               )}
@@ -179,19 +180,25 @@ export function Navbar() {
   );
 }
 
-function NavLink({ to, children, isActive, isScrolled }) {
+function NavLink({ to, children, isActive, showScrolled }) {
+  const isHomeActive = to === '/' && isActive;
+
   return (
     <Link
       to={to}
       className={cn(
-        'relative text-xl font-bold leading-[29px] transition-colors duration-200 xl:text-2xl',
+        'text-lg leading-[24px] transition-colors duration-200 xl:text-xl',
         isActive
-          ? 'text-[#00C950]'
-          : isScrolled
-            ? 'text-[#034238] hover:text-[#00A843]'
-            : 'text-white hover:text-[#DFFFE8]',
+          ? 'font-bold'
+          : showScrolled
+            ? 'font-medium text-[#3F493D] hover:text-[#23908B]'
+            : 'font-medium text-white hover:text-[#DFFFE8]',
       )}
-      style={isActive ? { color: ACTIVE_GREEN } : undefined}
+      style={
+        isActive
+          ? { color: isHomeActive ? ACTIVE_GREEN : ACTIVE_TEAL }
+          : undefined
+      }
     >
       {children}
     </Link>
@@ -205,7 +212,7 @@ function MobileNavLink({ to, children, isActive, onClick }) {
       onClick={onClick}
       className={cn(
         'flex items-center justify-between rounded-2xl px-4 py-3 text-base font-semibold transition-colors',
-        isActive ? 'bg-[#00C950]/10 text-[#00A843]' : 'text-[#034238] hover:bg-[#034238]/5',
+        isActive ? 'bg-[#23908B]/10 text-[#23908B]' : 'text-[#034238] hover:bg-[#034238]/5',
       )}
     >
       {children}
