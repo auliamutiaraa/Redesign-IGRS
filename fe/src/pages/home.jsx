@@ -5,7 +5,6 @@ import { AboutSection } from '@/features/home/about-section';
 import { TrendingSection } from '@/features/home/trending-section';
 import { ParentalGuideSection } from '@/features/home/parental-guide-section';
 import { BlogSection } from '@/features/home/blog-section';
-import { CtaDeveloperSection } from '@/features/home/cta-developer-section';
 
 // ─────────────────────────────────────────────────
 // HomePage — Halaman Landing Page Utama IGRS
@@ -43,9 +42,6 @@ export default function Home() {
 
         {/* 5. Blog & Pengumuman */}
         <BlogSection />
-
-        {/* 6. CTA Developer / Publisher */}
-        <CtaDeveloperSection />
       </main>
 
       {/* Footer */}

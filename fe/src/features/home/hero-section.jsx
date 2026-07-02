@@ -31,31 +31,31 @@ export function HeroSection() {
     <section
       id="hero"
       aria-label="Hero IGRS Landing Page"
-      className="relative isolate min-h-[820px] overflow-hidden bg-[#7CD1B9] lg:h-[64.64vw] lg:min-h-[940px] lg:max-h-[1117px]"
+      className="relative isolate min-h-[780px] overflow-hidden bg-[#7CD1B9] lg:min-h-[960px]"
     >
       <HeroArtwork />
       <HeroDecorations />
 
-      <div className="relative z-20 mx-auto flex h-full max-w-[1728px] items-center px-5 pb-20 pt-28 sm:px-8 lg:px-[69px] lg:pb-[220px] lg:pt-[216px]">
+      <div className="relative z-20 mx-auto flex h-full max-w-[1600px] items-center px-4 pb-20 pt-28 sm:px-8 lg:px-[70px] lg:pb-[220px] lg:pt-[220px]">
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="flex w-full max-w-[735px] flex-col items-start gap-9"
+          className="flex w-full max-w-[760px] flex-col items-start gap-8 sm:gap-9"
         >
-          <span className="inline-flex h-[30px] items-center gap-2 rounded-full border border-[#7C4DFF] bg-[#7C4DFF]/[0.07] px-4 text-sm font-bold leading-none text-[#7C4DFF]">
+          <span className="inline-flex h-[32px] items-center gap-2 rounded-full border border-[#7C4DFF] bg-[#7C4DFF]/[0.08] px-4 text-sm font-bold leading-none text-[#7C4DFF] backdrop-blur">
             <span className="h-2 w-2 rounded-full bg-[#7C4DFF]" />
             Portal Resmi Rating Gim Indonesia
           </span>
 
-          <div className="flex w-full flex-col gap-[30px]">
-            <h1 className="max-w-[735px] text-[clamp(3.25rem,8.5vw,4.375rem)] font-extrabold leading-[0.86] tracking-normal text-white">
+          <div className="flex w-full flex-col gap-6 sm:gap-[30px]">
+            <h1 className="max-w-[760px] text-[clamp(3.1rem,8.4vw,4.6rem)] font-extrabold leading-[0.9] tracking-[-0.02em] text-white">
               Tau <span className="text-[#114F57]">RATING</span> dulu
               <br />
               Baru Seru <span className="text-[#114F57]">GAMING!</span>
             </h1>
 
-            <p className="max-w-[699px] text-lg font-semibold leading-[1.25] text-[#3F493D] sm:text-2xl">
+            <p className="max-w-[700px] text-base font-semibold leading-[1.35] text-[#3F493D] sm:text-[1.35rem]">
               Kenali game yang tepat untuk anak sesuai rating. Platform terpercaya untuk membantu orang tua memilih
               konten game yang aman dan sesuai usia.
             </p>
@@ -101,7 +101,7 @@ function HeroSearchForm({ searchQuery, onSearchQueryChange, onSubmit }) {
     <form
       onSubmit={onSubmit}
       role="search"
-      className="flex h-16 w-full max-w-[735px] items-center gap-3 rounded-full bg-white p-[9px] shadow-[0_14px_21px_-4px_rgba(0,0,0,0.1),0_6px_9px_-6px_rgba(0,0,0,0.1)] sm:h-20 sm:p-[11px]"
+      className="flex h-16 w-full max-w-[740px] items-center gap-3 rounded-full bg-white p-[9px] shadow-[0_16px_30px_-6px_rgba(0,0,0,0.15)] sm:h-20 sm:p-[11px]"
     >
       <input
         type="search"
@@ -167,11 +167,7 @@ function CheckerPattern({ className }) {
 }
 
 function DecorCross({ className }) {
-  return (
-    <span className={cn('absolute text-7xl font-light leading-none', className)}>
-      x
-    </span>
-  );
+  return <span className={cn('absolute text-7xl font-light leading-none', className)}>x</span>;
 }
 
 function DecorSquare({ className }) {

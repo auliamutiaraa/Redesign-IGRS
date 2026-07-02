@@ -3,16 +3,6 @@ import { motion, useInView } from 'motion/react';
 import { useAppContext } from '@/context/app-context';
 import { StatisticCard } from '@/components/shared/statistic-card';
 
-// ─────────────────────────────────────────────────
-// AboutSection — "Tentang IGRS"
-//
-// Layout sesuai Figma:
-//  1. Judul "Tentang IGRS" — teal, centered, bold
-//  2. Card krem: kiri (heading + deskripsi) | kanan (3 item bernomor)
-//  3. Stats row: 5 badge rating + angka + label
-// ─────────────────────────────────────────────────
-
-/** Item fungsi IGRS yang ditampilkan di kanan card */
 const ABOUT_ITEMS = [
   {
     id: '01',
@@ -31,7 +21,6 @@ const ABOUT_ITEMS = [
   },
 ];
 
-/** Rating badge images — sesuai file di /public/images/icons/ */
 const RATING_STATS = [
   {
     id: 'stat-3',
@@ -75,15 +64,11 @@ const RATING_STATS = [
   },
 ];
 
-// ─────────────────────────────────────────────────
-// Main Component
-// ─────────────────────────────────────────────────
 export function AboutSection() {
   const { games } = useAppContext();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-60px' });
 
-  // Hitung jumlah game per rating sesuai angka referensi
   const countByRating = (ratingKey) => {
     const referenceCounts = {
       SU: 3794,
@@ -97,51 +82,40 @@ export function AboutSection() {
   };
 
   return (
-    <section
-      id="tentang"
-      aria-labelledby="tentang-heading"
-      className="py-14 lg:py-20 bg-white"
-      ref={ref}
-    >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* ── Section Title ── */}
+    <section id="tentang" aria-labelledby="tentang-heading" className="bg-[#fdf8f1] py-16 lg:py-24" ref={ref}>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.h2
           id="tentang-heading"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.45 }}
-          className="text-center text-3xl sm:text-4xl font-bold text-[#00bfa5] mb-10 lg:mb-12"
+          className="mb-10 text-center text-[clamp(2.25rem,4vw,3.25rem)] font-black leading-tight text-[#114F57] lg:mb-12"
         >
           Tentang IGRS
         </motion.h2>
 
-        {/* ── Main Card ── */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.08 }}
-          className="rounded-3xl p-8 sm:p-10 lg:p-12 mb-10 lg:mb-12"
-          style={{ backgroundColor: '#f5f0e8' }}
+          className="mb-8 rounded-[32px] border border-[#e3d7c4] bg-[#f7ebd8] p-7 shadow-[0_20px_60px_-24px_rgba(17,79,87,0.28)] sm:p-9 lg:mb-10 lg:p-12"
         >
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
-
-            {/* Left: IGRS description */}
+          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
             <div className="flex flex-col justify-center">
-              <h3 className="text-2xl lg:text-3xl font-black text-gray-900 leading-snug mb-5">
-                <span className="text-[#00bfa5]">IGRS</span>
-                {' '}atau Klasifikasi Permainan Interaktif Elektronik{' '}
+              <span className="mb-4 inline-flex w-fit items-center rounded-full border border-[#114F57]/15 bg-white/70 px-3 py-1 text-sm font-semibold text-[#114F57]">
+                Sistem Klasifikasi Resmi Indonesia
+              </span>
+              <h3 className="mb-5 text-2xl font-black leading-snug text-[#0f2c31] sm:text-[1.75rem]">
+                <span className="text-[#00bfa5]">IGRS</span> atau Klasifikasi Permainan Interaktif Elektronik{' '}
                 <span className="text-[#00bfa5]">(KPIE)</span>
               </h3>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                Sistem klasifikasi konten game resmi Indonesia, dikembangkan oleh Kementerian
-                Komunikasi dan Digital RI untuk melindungi anak dan mendukung distribusi game
-                yang bertanggung jawab.
+              <p className="max-w-xl text-sm leading-relaxed text-[#55625c] sm:text-base">
+                Sistem klasifikasi konten game resmi Indonesia, dikembangkan oleh Kementerian Komunikasi dan Digital RI
+                untuk melindungi anak dan mendukung distribusi game yang bertanggung jawab.
               </p>
             </div>
 
-            {/* Right: Numbered items */}
-            <div className="flex flex-col gap-6 lg:gap-7 justify-center">
+            <div className="flex flex-col gap-4 lg:gap-5">
               {ABOUT_ITEMS.map((item, i) => (
                 <motion.div
                   key={item.id}
@@ -156,23 +130,21 @@ export function AboutSection() {
           </div>
         </motion.div>
 
-        {/* ── Stats Row ── */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.45, delay: 0.3 }}
-          className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-4 sm:gap-2"
+          className="grid gap-4 md:grid-cols-2 xl:grid-cols-5"
           role="list"
           aria-label="Statistik jumlah game per kategori rating"
         >
           {RATING_STATS.map((stat, i) => (
             <motion.div
               key={stat.id}
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.95 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.35, delay: 0.35 + i * 0.07 }}
               role="listitem"
-              className="flex-1 min-w-[140px] sm:min-w-0"
             >
               <StatisticCard
                 badge={stat.badge}
@@ -188,29 +160,19 @@ export function AboutSection() {
   );
 }
 
-// ─────────────────────────────────────────────────
-// NumberedItem — Item bernomor 01 / 02 / 03
-// ─────────────────────────────────────────────────
 function NumberedItem({ item }) {
   return (
-    <div className="flex items-start gap-4">
-      {/* Angka dekoratif besar */}
-      <span
-        className="text-5xl lg:text-6xl font-black leading-none shrink-0 select-none"
-        aria-hidden="true"
-        style={{ color: '#c8d4d0' }}
-      >
+    <div className="flex items-start gap-4 rounded-[24px] border border-[#e7dac8] bg-white/75 p-4 shadow-sm">
+      <span className="shrink-0 select-none text-4xl font-black leading-none text-[#c8d4d0] lg:text-5xl" aria-hidden="true">
         {item.id}
       </span>
 
-      {/* Konten */}
       <div className="pt-1">
-        <h4 className="font-bold text-gray-900 text-base mb-1">{item.title}</h4>
-        <p className="text-gray-500 text-sm leading-relaxed">{item.description}</p>
+        <h4 className="mb-1 text-base font-bold text-[#0f2c31]">{item.title}</h4>
+        <p className="text-sm leading-relaxed text-[#55625c]">{item.description}</p>
       </div>
     </div>
   );
 }
-
 
 

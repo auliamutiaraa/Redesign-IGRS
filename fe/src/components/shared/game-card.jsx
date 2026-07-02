@@ -15,9 +15,9 @@ export function FeaturedGameCard({ game }) {
       className="group block h-full"
       aria-label={`Game featured: ${game.title}`}
     >
-      <article className="relative rounded-2xl overflow-hidden bg-card border border-border
-                          h-[380px] lg:h-full min-h-[340px]
-                          hover:border-primary/40 hover:shadow-xl transition-all duration-300">
+      <article className="relative rounded-[48px] overflow-hidden bg-card border border-border
+                          h-[460px] lg:h-full min-h-[380px]
+                          hover:border-primary/40 hover:shadow-[0_30px_50px_rgba(15,23,42,0.15)] transition-all duration-300">
         {/* Cover Image */}
         {coverUrl ? (
           <img
@@ -34,36 +34,39 @@ export function FeaturedGameCard({ game }) {
         )}
 
         {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
         {/* Content */}
-        <div className="absolute bottom-0 left-0 right-0 p-5">
-          {/* Featured Badge */}
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full
-                          bg-primary/90 text-primary-foreground text-[10px] font-bold
-                          uppercase tracking-wider mb-3">
-            <TrendingUp className="h-3 w-3" />
-            #1 Trending
+        <div className="absolute bottom-0 left-0 right-0 p-6">
+          <div className="flex items-center justify-between gap-4 mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-black/85 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white">
+              <TrendingUp className="h-3 w-3" />
+              Top Trending
+            </div>
+            <div className="rounded-3xl bg-white/90 px-3 py-2 shadow-sm">
+              <div className="flex items-center gap-2">
+                <RatingBadge rating={game.rating} size="md" className="border-transparent text-slate-950 bg-white/90" />
+                <span className="text-[10px] uppercase tracking-[0.2em] text-slate-500">IGRS</span>
+              </div>
+            </div>
           </div>
 
-          <h3 className="font-bold text-lg text-white leading-tight mb-1.5 line-clamp-2">
+          <h3 className="font-bold text-4xl md:text-[3rem] text-white leading-tight mb-3 line-clamp-2">
             {game.title}
           </h3>
-          <p className="text-xs text-white/70 mb-3">{game.developer}</p>
-
-          <div className="flex items-center gap-2">
-            <RatingBadge rating={game.rating} size="sm" />
-            <span className="text-[10px] text-white/60">
-              {ratingInfo?.text ?? game.rating}
-            </span>
-          </div>
+          <p className="text-[11px] uppercase tracking-[0.28em] text-white/70 mb-3">
+            {game.platforms?.slice(0, 2).join(' · ')} • {game.developer}
+          </p>
+          <p className="text-sm text-white/80 max-w-xl leading-relaxed line-clamp-2">
+            {game.description}
+          </p>
         </div>
       </article>
     </Link>
   );
 }
 
-export function GameListItem({ game, rank, index, isInView = true }) {
+export function GameListItem({ game, index, isInView = true }) {
   const coverUrl = COVER_IMAGES[game.title];
 
   return (
@@ -74,21 +77,10 @@ export function GameListItem({ game, rank, index, isInView = true }) {
     >
       <Link
         to={`/games/${game.id}`}
-        className="group flex items-center gap-4 p-4 rounded-xl
-                   bg-card border border-border
-                   hover:border-primary/30 hover:shadow-md hover:-translate-y-0.5
-                   transition-all duration-300"
-        aria-label={`#${rank} ${game.title}`}
+        className="group flex items-center gap-4 rounded-[32px] border border-border bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+        aria-label={`${game.title}`}
       >
-        {/* Rank */}
-        {rank && (
-          <span className="shrink-0 w-7 text-lg font-bold text-muted-foreground/40 font-mono text-center">
-            {rank}
-          </span>
-        )}
-
-        {/* Cover */}
-        <div className="shrink-0 w-12 h-16 rounded-lg overflow-hidden bg-muted border border-border">
+        <div className="relative shrink-0 w-20 h-20 rounded-[28px] overflow-hidden bg-slate-100 border border-border">
           {coverUrl ? (
             <img
               src={coverUrl}
@@ -96,34 +88,25 @@ export function GameListItem({ game, rank, index, isInView = true }) {
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center">
-              <Gamepad2 className="h-4 w-4 text-muted-foreground" />
+            <div className="w-full h-full flex items-center justify-center bg-slate-200">
+              <Gamepad2 className="h-5 w-5 text-slate-500" />
             </div>
           )}
         </div>
 
-        {/* Info */}
-        <div className="flex-1 min-w-0">
-          <p className="font-semibold text-sm text-foreground truncate group-hover:text-primary transition-colors duration-200">
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold text-sm text-slate-950 line-clamp-2">
             {game.title}
           </p>
-          <p className="text-xs text-muted-foreground truncate mt-0.5">{game.developer}</p>
-          <div className="flex flex-wrap items-center gap-1.5 mt-2">
-            {game.platforms?.slice(0, 2).map((p) => (
-              <span
-                key={p}
-                className="text-[9px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground
-                           font-mono uppercase tracking-wider"
-              >
-                {p}
-              </span>
-            ))}
-          </div>
+          <p className="text-[11px] text-slate-500 mt-2 line-clamp-1">
+            {game.platforms?.slice(0, 2).join(' · ')} • {game.developer}
+          </p>
         </div>
 
-        {/* Rating */}
         <div className="shrink-0">
-          <RatingBadge rating={game.rating} size="sm" />
+          <div className="rounded-3xl bg-slate-100 px-3 py-2">
+            <RatingBadge rating={game.rating} size="md" className="border-transparent" />
+          </div>
         </div>
       </Link>
     </motion.div>
