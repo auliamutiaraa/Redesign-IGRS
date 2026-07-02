@@ -41,9 +41,9 @@ export function BlogSection() {
           <div>
             <span
               className="mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1 font-medium uppercase leading-none tracking-wider"
-              style={{ background: 'rgba(7, 110, 35, 0.1)', color: '#076E23', fontSize: 15 }}
+              style={{ background: 'rgba(35, 144, 139, 0.1)', color: '#23908B', fontSize: 15 }}
             >
-              <span className="h-[6px] w-[6px] rounded-full" style={{ background: '#076E23' }} />
+              <span className="h-[6px] w-[6px] rounded-full" style={{ background: '#23908B' }} />
               BLOG & PENGUMUMAN
             </span>
             <h2 id="blog-heading" className="text-[40px] font-bold leading-tight" style={{ color: '#1A1C1E' }}>
@@ -85,7 +85,7 @@ export function BlogSection() {
               <div className="flex flex-col gap-8">
                 <span
                   className="inline-flex w-fit items-center px-4 py-1.5 text-sm font-semibold uppercase leading-none tracking-wider"
-                  style={{ background: 'rgba(7, 110, 35, 0.2)', color: '#076E23', borderRadius: 6, letterSpacing: '0.08em' }}
+                  style={{ background: 'rgba(35, 144, 139, 0.2)', color: '#23908B', borderRadius: 6, letterSpacing: '0.08em' }}
                 >
                   UNTUK DEVELOPER & PUBLISHER
                 </span>
@@ -93,7 +93,7 @@ export function BlogSection() {
                 <div className="flex flex-col gap-2">
                   <h3 className="text-5xl font-bold leading-tight sm:text-6xl" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", lineHeight: '60px', color: '#3F493D' }}>
                     Punya game?<br />
-                    <span style={{ color: '#076E23' }}>Daftarkan</span> sekarang.
+                    <span style={{ color: '#23908B' }}>Daftarkan</span> sekarang.
                   </h3>
                   <p className="max-w-lg text-xl font-medium leading-relaxed" style={{ color: '#3F493D' }}>
                     Dapatkan rating resmi IGRS agar game Anda dapat didistribusikan secara legal di seluruh platform digital di Indonesia.
@@ -127,7 +127,7 @@ export function BlogSection() {
               <Link
                 to="/login"
                 className="flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-xl font-bold text-white transition-all duration-200 hover:opacity-90"
-                style={{ background: '#076E23' }}
+                style={{ background: '#23908B' }}
               >
                 <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
                   <path d="M21 10H11M11 10L15 6M11 10L15 14M11 19C6.02944 19 2 14.9706 2 10C2 5.02944 6.02944 1 11 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -150,7 +150,7 @@ export function BlogSection() {
               </Link>
               <p className="text-center text-sm" style={{ color: 'rgba(63, 73, 61, 0.4)' }}>
                 Sudah punya akun?{' '}
-                <Link to="/login" className="font-medium underline underline-offset-2" style={{ color: '#076E23' }}>
+                <Link to="/login" className="font-medium underline underline-offset-2" style={{ color: '#23908B' }}>
                   Masuk ke dashboard
                 </Link>
               </p>

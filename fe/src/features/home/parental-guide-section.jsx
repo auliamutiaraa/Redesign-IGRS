@@ -29,7 +29,7 @@ export function ParentalGuideSection() {
             transition={{ duration: 0.5 }}
             className="flex w-full flex-col items-center gap-4 px-4 xl:px-16"
           >
-            <span className="text-lg font-bold leading-[20px] uppercase tracking-[0.07em] text-[#35684A] xl:text-[20px]">
+            <span className="text-lg font-bold leading-[20px] uppercase tracking-[0.07em] text-[#23908B] xl:text-[20px]">
               Panduan Orang Tua
             </span>
             <h2 className="text-4xl font-extrabold leading-[40px] text-[#1A1C1E] xl:text-[57px] xl:leading-[57px]">Kategori Konten</h2>

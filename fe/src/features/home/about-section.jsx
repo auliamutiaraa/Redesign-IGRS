@@ -82,7 +82,7 @@ export function AboutSection() {
   };
 
   return (
-    <section id="tentang" aria-labelledby="tentang-heading" className="bg-[#fdf8f1] py-16 lg:py-24" ref={ref}>
+    <section id="tentang" aria-labelledby="tentang-heading" className="bg-white py-16 lg:py-24" ref={ref}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.h2
           id="tentang-heading"
