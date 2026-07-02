@@ -89,7 +89,14 @@ export function AboutSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.45 }}
-          className="mb-10 text-center text-[clamp(2.25rem,4vw,3.25rem)] font-black leading-tight text-[#114F57] lg:mb-12"
+          className="mb-10 text-center text-[clamp(2.25rem,4vw,3.25rem)] font-black leading-tight lg:mb-12"
+          style={{
+            background: 'linear-gradient(90deg, #7CD0B7 0%, #61C4A7 100%)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
+            color: 'transparent',
+          }}
         >
           Tentang IGRS
         </motion.h2>
@@ -98,18 +105,21 @@ export function AboutSection() {
           initial={{ opacity: 0, y: 28 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.08 }}
-          className="mb-8 rounded-[32px] border border-[#e3d7c4] bg-[#f7ebd8] p-7 shadow-[0_20px_60px_-24px_rgba(17,79,87,0.28)] sm:p-9 lg:mb-10 lg:p-12"
+          className="mb-8 p-7 sm:p-9 lg:mb-10 lg:p-12"
+          style={{
+            borderRadius: 48,
+            background: '#FDF8F1',
+            border: '1px solid rgba(191,202,186,0.3)',
+            boxShadow: '0px 1px 2px rgba(0,0,0,0.05)'
+          }}
         >
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
             <div className="flex flex-col justify-center">
-              <span className="mb-4 inline-flex w-fit items-center rounded-full border border-[#114F57]/15 bg-white/70 px-3 py-1 text-sm font-semibold text-[#114F57]">
-                Sistem Klasifikasi Resmi Indonesia
-              </span>
-              <h3 className="mb-5 text-2xl font-black leading-snug text-[#0f2c31] sm:text-[1.75rem]">
-                <span className="text-[#00bfa5]">IGRS</span> atau Klasifikasi Permainan Interaktif Elektronik{' '}
-                <span className="text-[#00bfa5]">(KPIE)</span>
+              <h3 className="mb-5 text-2xl font-black leading-snug sm:text-[1.75rem]" style={{ color: '#23908B' }}>
+                <span style={{ color: '#23908B' }}>IGRS</span> atau Klasifikasi Permainan Interaktif Elektronik{' '}
+                <span style={{ color: '#23908B' }}>(KPIE)</span>
               </h3>
-              <p className="max-w-xl text-sm leading-relaxed text-[#55625c] sm:text-base">
+              <p className="max-w-xl text-sm leading-relaxed sm:text-base" style={{ color: '#3F493D' }}>
                 Sistem klasifikasi konten game resmi Indonesia, dikembangkan oleh Kementerian Komunikasi dan Digital RI
                 untuk melindungi anak dan mendukung distribusi game yang bertanggung jawab.
               </p>
@@ -134,7 +144,7 @@ export function AboutSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.45, delay: 0.3 }}
-          className="grid gap-4 md:grid-cols-2 xl:grid-cols-5"
+          className="grid gap-8 grid-cols-2 md:grid-cols-5 justify-items-center"
           role="list"
           aria-label="Statistik jumlah game per kategori rating"
         >
@@ -162,14 +172,14 @@ export function AboutSection() {
 
 function NumberedItem({ item }) {
   return (
-    <div className="flex items-start gap-4 rounded-[24px] border border-[#e7dac8] bg-white/75 p-4 shadow-sm">
-      <span className="shrink-0 select-none text-4xl font-black leading-none text-[#c8d4d0] lg:text-5xl" aria-hidden="true">
+    <div className="flex items-start gap-6 border-b py-3 last:border-b-0" style={{ borderColor: 'rgba(191,202,186,0.5)' }}>
+      <span className="select-none text-5xl font-black leading-none lg:text-6xl" aria-hidden="true" style={{ color: 'rgba(53,104,74,0.2)', width: 76 }}>
         {item.id}
       </span>
 
-      <div className="pt-1">
-        <h4 className="mb-1 text-base font-bold text-[#0f2c31]">{item.title}</h4>
-        <p className="text-sm leading-relaxed text-[#55625c]">{item.description}</p>
+      <div className="pt-0">
+        <h4 className="mb-1 text-lg font-bold" style={{ color: '#1A1C1E' }}>{item.title}</h4>
+        <p className="text-sm leading-relaxed" style={{ color: 'rgba(63,73,61,0.8)' }}>{item.description}</p>
       </div>
     </div>
   );
