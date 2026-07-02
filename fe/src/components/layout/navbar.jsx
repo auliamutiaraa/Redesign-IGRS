@@ -1,36 +1,30 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { ChevronRight, Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '@/data/home-data';
+import { cn } from '@/lib/utils';
 
-// ─────────────────────────────────────────────────
-// Navbar — Navigasi publik utama
-// Transparan di atas hero (light teal), solid saat scroll
-// Mobile: hamburger drawer
-// ─────────────────────────────────────────────────
+const ACTIVE_GREEN = '#00C950';
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
 
-  // Solid navbar setelah scroll melewati hero
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 60);
+    const handleScroll = () => setIsScrolled(window.scrollY > 48);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
+
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Tutup drawer saat pindah halaman
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location.pathname]);
-
-  // Lock scroll saat drawer terbuka
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [isMobileMenuOpen]);
 
   return (
@@ -38,196 +32,184 @@ export function Navbar() {
       <header
         role="banner"
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-          isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-sm'
-            : 'bg-transparent',
+          'fixed inset-x-0 top-0 z-50 transition-all duration-300',
+          isScrolled ? 'bg-white/92 shadow-sm backdrop-blur-xl' : 'bg-transparent',
         )}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="flex items-center justify-between h-16">
+        <div className="mx-auto grid h-[76px] w-full max-w-[1728px] grid-cols-[1fr_auto] items-center px-5 sm:px-8 lg:h-[134px] lg:grid-cols-[260px_1fr_280px] lg:px-[43px]">
+          <Link
+            to="/"
+            aria-label="IGRS - Halaman Utama"
+            className="group inline-flex w-fit items-center"
+          >
+            <img
+              src={isScrolled ? '/images/icons/igrs-logo lkp htm.svg' : '/images/icons/igrs-logo lkp pth.svg'}
+              alt="Logo IGRS"
+              className="h-[42px] w-auto transition-transform duration-200 group-hover:scale-[1.03] lg:h-[65px]"
+            />
+          </Link>
 
-            {/* Logo */}
-            <Link
-              to="/"
-              aria-label="IGRS — Halaman Utama"
-              className="flex items-center gap-2.5 shrink-0 group"
-            >
-              <img
-                src="/images/icons/igrs-logo logo.svg"
-                alt="Logo IGRS"
-                className="h-8 w-auto transition-transform duration-200 group-hover:scale-105"
-              />
-              <div className="flex flex-col leading-none">
-                <span className="font-bold text-sm text-[#144f57] tracking-tight">IGRS</span>
-                <span className="text-[9px] text-[#144f57]/60 tracking-widest uppercase hidden sm:block">
-                  Indonesian Game Rating System
-                </span>
-              </div>
-            </Link>
-
-            {/* Desktop Nav */}
-            <nav
-              role="navigation"
-              aria-label="Navigasi utama"
-              className="hidden lg:flex items-center gap-1"
-            >
+          <nav
+            role="navigation"
+            aria-label="Navigasi utama"
+            className="hidden items-center justify-center lg:flex"
+          >
+            <div className="flex items-center gap-8 xl:gap-[45px]">
               {NAV_LINKS.map((link) => (
                 <NavLink
                   key={link.path}
                   to={link.path}
                   isActive={location.pathname === link.path}
+                  isScrolled={isScrolled}
                 >
                   {link.label}
                 </NavLink>
               ))}
-            </nav>
-
-            {/* Action Buttons + Mobile Toggle */}
-            <div className="flex items-center gap-2">
-              {/* Masuk — ghost */}
-              <Link
-                to="/login"
-                className="hidden sm:inline-flex items-center px-4 py-2 text-sm font-medium
-                           text-[#144f57] rounded-lg border border-[#144f57]/30
-                           hover:bg-[#144f57]/5 transition-all duration-200"
-              >
-                Masuk
-              </Link>
-
-              {/* Daftar — filled dark */}
-              <Link
-                to="/login"
-                className="hidden sm:inline-flex items-center px-5 py-2 text-sm font-semibold
-                           bg-[#144f57] text-white rounded-lg
-                           hover:bg-[#0d3d47] transition-all duration-200
-                           hover:scale-[1.02] active:scale-[0.98]"
-              >
-                Daftar
-              </Link>
-
-              {/* Mobile hamburger */}
-              <button
-                type="button"
-                onClick={() => setIsMobileMenuOpen((p) => !p)}
-                aria-label={isMobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
-                aria-expanded={isMobileMenuOpen}
-                aria-controls="mobile-nav-menu"
-                className="lg:hidden flex items-center justify-center w-9 h-9 rounded-lg
-                           text-[#144f57] hover:bg-[#144f57]/10 transition-colors"
-              >
-                {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </button>
             </div>
+          </nav>
+
+          <div className="flex items-center justify-end gap-4">
+            <Link
+              to="/login"
+              className={cn(
+                'hidden h-[52px] items-center justify-center rounded-full border px-[23px] text-xl font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex xl:text-2xl',
+                isScrolled
+                  ? 'border-[#034238]/25 text-[#034238] hover:bg-[#034238]/5'
+                  : 'border-white text-white hover:bg-white/10',
+              )}
+            >
+              Masuk
+            </Link>
+
+            <Link
+              to="/login"
+              className={cn(
+                'hidden h-[52px] items-center justify-center rounded-full px-[38px] text-xl font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex xl:text-2xl',
+                isScrolled
+                  ? 'bg-[#034238] text-white hover:bg-[#062f29]'
+                  : 'bg-white text-[#034238] hover:bg-white/90',
+              )}
+            >
+              Daftar
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
+              aria-label={isMobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-nav-menu"
+              className={cn(
+                'flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden',
+                isScrolled
+                  ? 'border-[#034238]/20 text-[#034238] hover:bg-[#034238]/5'
+                  : 'border-white/50 text-white hover:bg-white/10',
+              )}
+            >
+              {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Overlay */}
       {isMobileMenuOpen && (
-        <div
+        <button
+          type="button"
           className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden"
-          aria-hidden="true"
+          aria-label="Tutup navigasi mobile"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
 
-      {/* Mobile Drawer */}
-      <div
+      <aside
         id="mobile-nav-menu"
         role="dialog"
         aria-label="Navigasi mobile"
         aria-modal="true"
         className={cn(
-          'fixed top-0 right-0 bottom-0 z-50 w-72 bg-white shadow-2xl lg:hidden',
-          'flex flex-col transition-transform duration-300 ease-in-out',
-          isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full',
+          'fixed bottom-0 right-0 top-0 z-50 flex w-[min(340px,86vw)] flex-col bg-white shadow-2xl transition-all duration-300 ease-out lg:hidden',
+          isMobileMenuOpen ? 'visible translate-x-0' : 'invisible translate-x-full pointer-events-none',
         )}
       >
-        {/* Drawer Header */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-100">
-          <Link
-            to="/"
-            className="flex items-center gap-2"
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            <img src="/images/icons/igrs-logo logo.svg" alt="IGRS" className="h-7 w-auto" />
-            <span className="font-bold text-sm text-[#144f57]">IGRS</span>
+        <div className="flex items-center justify-between border-b border-[#034238]/10 px-5 py-4">
+          <Link to="/" className="inline-flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
+            <img src="/images/icons/igrs-logo lkp htm.svg" alt="IGRS" className="h-11 w-auto" />
           </Link>
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(false)}
             aria-label="Tutup menu"
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-[#034238] hover:bg-[#034238]/5"
           >
-            <X className="h-4 w-4 text-[#144f57]" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Drawer Links */}
-        <nav className="flex-1 overflow-y-auto py-4 px-2" aria-label="Navigasi mobile">
+        <nav className="flex-1 space-y-2 overflow-y-auto p-4" aria-label="Navigasi mobile">
           {NAV_LINKS.map((link) => (
-            <Link
+            <MobileNavLink
               key={link.path}
               to={link.path}
+              isActive={location.pathname === link.path}
               onClick={() => setIsMobileMenuOpen(false)}
-              className={cn(
-                'flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-colors duration-150',
-                location.pathname === link.path
-                  ? 'bg-[#00bfa5]/10 text-[#00bfa5]'
-                  : 'text-[#144f57] hover:bg-gray-50',
-              )}
             >
               {link.label}
-              <ChevronRight className="h-4 w-4 opacity-40" />
-            </Link>
+            </MobileNavLink>
           ))}
         </nav>
 
-        {/* Drawer CTA */}
-        <div className="p-4 border-t border-gray-100 flex flex-col gap-2">
+        <div className="grid gap-3 border-t border-[#034238]/10 p-4">
           <Link
             to="/login"
             onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center justify-center px-5 py-2.5 text-sm font-semibold
-                       border border-[#144f57]/30 text-[#144f57] rounded-lg
-                       hover:bg-[#144f57]/5 transition-colors"
+            className="flex h-12 items-center justify-center rounded-full border border-[#034238]/20 text-base font-bold text-[#034238] transition-colors hover:bg-[#034238]/5"
           >
             Masuk
           </Link>
           <Link
             to="/login"
             onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center justify-center px-5 py-2.5 text-sm font-semibold
-                       bg-[#144f57] text-white rounded-lg hover:bg-[#0d3d47] transition-colors"
+            className="flex h-12 items-center justify-center rounded-full bg-[#034238] text-base font-bold text-white transition-colors hover:bg-[#062f29]"
           >
             Daftar
           </Link>
         </div>
-      </div>
+      </aside>
     </>
   );
 }
 
-// ─────────────────────────────────────────────────
-// NavLink — Link navigasi desktop dengan active state
-// ─────────────────────────────────────────────────
-function NavLink({ to, children, isActive }) {
+function NavLink({ to, children, isActive, isScrolled }) {
   return (
     <Link
       to={to}
       className={cn(
-        'relative px-3 py-2 text-sm font-medium rounded-md transition-colors duration-200',
+        'relative text-xl font-bold leading-[29px] transition-colors duration-200 xl:text-2xl',
         isActive
-          ? 'text-[#144f57] font-semibold'
-          : 'text-[#144f57]/80 hover:text-[#144f57] hover:bg-[#144f57]/5',
+          ? 'text-[#00C950]'
+          : isScrolled
+            ? 'text-[#034238] hover:text-[#00A843]'
+            : 'text-white hover:text-[#DFFFE8]',
       )}
+      style={isActive ? { color: ACTIVE_GREEN } : undefined}
     >
       {children}
-      {isActive && (
-        <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-0.5 rounded-full bg-[#00bfa5]" />
-      )}
     </Link>
   );
 }
 
+function MobileNavLink({ to, children, isActive, onClick }) {
+  return (
+    <Link
+      to={to}
+      onClick={onClick}
+      className={cn(
+        'flex items-center justify-between rounded-2xl px-4 py-3 text-base font-semibold transition-colors',
+        isActive ? 'bg-[#00C950]/10 text-[#00A843]' : 'text-[#034238] hover:bg-[#034238]/5',
+      )}
+    >
+      {children}
+      <ChevronRight className="h-4 w-4 opacity-45" />
+    </Link>
+  );
+}

@@ -23,7 +23,7 @@ import { CtaDeveloperSection } from '@/features/home/cta-developer-section';
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col overflow-x-hidden">
       {/* Navigasi utama — sticky */}
       <Navbar />
 
