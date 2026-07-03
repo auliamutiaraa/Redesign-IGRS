@@ -8,6 +8,7 @@ import Games from "@/pages/games";
 import GameDetail from "@/pages/game-detail";
 import RatingInfo from "@/pages/rating-info";
 import KonsultasiAdiksi from "@/pages/konsultasi-adiksi";
+import NotFound from "@/pages/not-found";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 
@@ -29,6 +30,7 @@ function AppContent() {
         <Route path="/rating/:kategori" element={<RatingInfo />} />
         <Route path="/troubleshoot" element={<KonsultasiAdiksi />} />
         <Route path="/dashboard/*" element={<Dashboard />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       {showLayout && <Footer />}
     </>
