@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { Gamepad2, TrendingUp } from 'lucide-react';
-import { COVER_IMAGES } from '@/data/home-data';
+import { ChevronRight, Gamepad2, TrendingUp } from 'lucide-react';
 import { RATING_DISPLAY } from '@/lib/constants';
+import { Badge } from '@/components/ui/badge';
 import { RatingBadge } from '@/components/shared/rating-badge';
 
 export function FeaturedGameCard({ game }) {
-  const coverUrl = COVER_IMAGES[game.title];
+  const coverUrl = game.coverUrl;
   const ratingInfo = RATING_DISPLAY.find((r) => r.rating === game.rating);
 
   return (
@@ -66,8 +66,90 @@ export function FeaturedGameCard({ game }) {
   );
 }
 
+const PLATFORM_CHIP_MAP = {
+  PC: 'PC',
+  PlayStation: 'Console',
+  Xbox: 'Console',
+  'Nintendo Switch': 'Console',
+  Android: 'Android',
+  iOS: 'iOS',
+};
+
+function getPlatformChips(platforms) {
+  const mapped = (platforms || []).map((p) => PLATFORM_CHIP_MAP[p] || p);
+  return [...new Set(mapped)].slice(0, 2);
+}
+
+export function GridGameCard({ game }) {
+  const coverUrl = game.coverUrl;
+  const chips = getPlatformChips(game.platforms);
+  const ratingNum = game.rating?.replace('+', '');
+
+  return (
+    <Link
+      to={`/games/${game.id}`}
+      className="group block w-full overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-transform duration-200 hover:-translate-y-1"
+    >
+      <div className="relative aspect-[3/2] w-full overflow-hidden bg-muted md:aspect-[16/10]">
+        {coverUrl ? (
+          <img
+            src={coverUrl}
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#144f57] to-[#0d2e36]">
+            <Gamepad2 className="h-10 w-10 text-white/20" />
+          </div>
+        )}
+
+        <div className="absolute left-3 top-3">
+          <Badge className="rounded-sm bg-primary px-2 py-0.5 text-[10px] font-bold leading-none text-primary-foreground">
+            BARU
+          </Badge>
+        </div>
+
+        <div className="absolute right-3 top-3 h-9 w-9">
+          <img
+            src={`/images/icons/${ratingNum}.png`}
+            alt={`Rating ${game.rating}`}
+            className="h-full w-full object-contain"
+          />
+        </div>
+      </div>
+
+      <div className="p-3 md:p-4">
+        <h3 className="truncate text-base font-bold leading-snug text-card-foreground md:text-lg md:leading-[27px]">
+          {game.title}
+        </h3>
+
+        <div className="mt-1.5 flex flex-wrap items-center gap-1">
+          {chips.map((chip) => (
+            <Badge
+              key={chip}
+              variant="outline"
+              className="rounded-sm bg-muted px-2 py-0.5 font-hanken-grotesk text-[10px] font-bold leading-none text-muted-foreground"
+            >
+              {chip}
+            </Badge>
+          ))}
+        </div>
+
+        <div className="mt-2 flex items-center justify-between text-[11px] md:text-xs">
+          <span className="text-muted-foreground">{game.developer}</span>
+          <span className="inline-flex items-center gap-1 font-hanken-grotesk font-bold text-primary">
+            Detail
+            <ChevronRight className="h-3 w-3" strokeWidth={2.5} />
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 export function GameListItem({ game, index, isInView = true }) {
-  const coverUrl = COVER_IMAGES[game.title];
+  const coverUrl = game.coverUrl;
 
   return (
     <motion.div

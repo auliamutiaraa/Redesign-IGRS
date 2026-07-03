@@ -49,7 +49,7 @@ export const BLOG_POSTS = [
     author: 'Tim IGRS',
     date: '2024-06-15',
     readTime: '5 menit',
-    thumbnail: '',
+    thumbnail: '/images/icons/Gemini_Generated_Image_1ki8ih1ki8ih1ki8.png',
     slug: 'memahami-rating-game',
   },
   {
@@ -61,7 +61,7 @@ export const BLOG_POSTS = [
     author: 'Tim IGRS',
     date: '2024-06-10',
     readTime: '4 menit',
-    thumbnail: '',
+    thumbnail: '/images/games/Terraria Community Forums.jpeg',
     slug: 'game-edukatif-anak',
   },
   {
@@ -73,7 +73,7 @@ export const BLOG_POSTS = [
     author: 'Tim IGRS',
     date: '2024-06-05',
     readTime: '7 menit',
-    thumbnail: '',
+    thumbnail: '/images/games/GENSHIN.jpeg',
     slug: 'dampak-game-kekerasan',
   },
 ];
@@ -175,7 +175,7 @@ export const TRENDING_GAME_IDS = [
 export const NAV_LINKS = [
   { label: 'Beranda', path: '/' },
   { label: 'Game', path: '/games' },
-  { label: 'Informasi Rating', path: '/rating-info' },
+  { label: 'Informasi Rating', path: '/rating' },
   { label: 'Konsultasi Adiksi', path: '/troubleshoot' },
 ];
 
@@ -184,7 +184,7 @@ export const FOOTER_LINKS = {
   publisher: [
     { label: 'Daftarkan game', path: '/login' },
     { label: 'Dashboard', path: '/dashboard' },
-    { label: 'Panduan pendaftaran', path: '/rating-info' },
+    { label: 'Panduan pendaftaran', path: '/rating' },
     { label: 'Konsultasi', path: '/troubleshoot' },
   ],
   tentang: [
@@ -200,30 +200,3 @@ export const FOOTER_LINKS = {
   ],
 };
 
-/** Cover game images untuk hero collage — pasangkan cover file ke game title */
-export const COVER_IMAGES = {
-  'Resident Evil 4 Remake': '/images/games/Resident_Evil_4_remake_cover_art.jpg',
-  'Mobile Legends: Bang Bang': '/images/games/PUBG.jpg',
-  'Valorant': '/images/games/free fire.jpg',
-  'Super Mario Odyssey': '/images/games/wario.png',
-  'The Witcher 3: Wild Hunt': '/images/games/cyberpunk.jpeg',
-  'Minecraft': '/images/games/Terraria Community Forums.jpeg',
-  'Grand Theft Auto V': '/images/games/gtav.jpeg',
-  'PUBG: Battlegrounds': '/images/games/PUBG.jpg',
-  'Fortnite': '/images/games/fortnite.png',
-  'Genshin Impact': '/images/games/GENSHIN.jpeg',
-  'Cyberpunk 2077': '/images/games/cyberpunk.jpeg',
-  'God of War': '/images/games/godofwarr.jpeg',
-  'Fall Guys': '/images/games/Fall Guys - PS4 & PS5 Games _ PlayStation.jpeg',
-  'Persona 5': '/images/games/P5.png',
-  'NBA 2K17': '/images/games/nba2k17.png',
-  'Yakuza': '/images/games/YAKUZALAD.jpeg',
-  'Subway Surfers': '/images/games/SUBWAYSURFERS.jpeg',
-  'Free Fire': '/images/games/free fire.jpg',
-  'Dragon City': '/images/games/dragon city.jpg',
-  'Pokemon GO': '/images/games/pokemongo.jpeg',
-  'Fruit Ninja': '/images/games/fruitninja.jpeg',
-  'Football Manager 12': '/images/games/fm12.png',
-  'Outlast': '/images/games/outlast.png',
-  'GTA 6': '/images/games/GTA6 COVERR.jpg',
-};

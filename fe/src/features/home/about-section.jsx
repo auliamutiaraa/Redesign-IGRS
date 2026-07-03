@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useInView } from 'motion/react';
 import { useAppContext } from '@/context/app-context';
 import { StatisticCard } from '@/components/shared/statistic-card';
+import { RATING_DISPLAY, getRatingBadgePath } from '@/lib/constants';
 
 const ABOUT_ITEMS = [
   {
@@ -18,49 +19,6 @@ const ABOUT_ITEMS = [
     id: '03',
     title: 'Untuk publisher',
     description: 'Daftarkan dan klasifikasikan game Anda sesuai Permenkominfo No. 2/2024.',
-  },
-];
-
-const RATING_STATS = [
-  {
-    id: 'stat-3',
-    badge: '/images/icons/3.png',
-    alt: 'Rating 3+ IGRS',
-    rating: '3+',
-    label: 'Jumlah Gim Dengan\nrating 3+',
-    ratingKey: 'SU',
-  },
-  {
-    id: 'stat-7',
-    badge: '/images/icons/7.png',
-    alt: 'Rating 7+ IGRS',
-    rating: '7+',
-    label: 'Jumlah Gim Dengan\nrating 7+',
-    ratingKey: '7+',
-  },
-  {
-    id: 'stat-13',
-    badge: '/images/icons/13.png',
-    alt: 'Rating 13+ IGRS',
-    rating: '13+',
-    label: 'Jumlah Gim Dengan\nrating 13+',
-    ratingKey: '13+',
-  },
-  {
-    id: 'stat-15',
-    badge: '/images/icons/15.png',
-    alt: 'Rating 15+ IGRS',
-    rating: '15+',
-    label: 'Jumlah Gim Dengan\nrating 15+',
-    ratingKey: '15+',
-  },
-  {
-    id: 'stat-18',
-    badge: '/images/icons/18.png',
-    alt: 'Rating 18+ IGRS',
-    rating: '18+',
-    label: 'Jumlah Gim Dengan\nrating 18+',
-    ratingKey: '18+',
   },
 ];
 
@@ -81,6 +39,15 @@ export function AboutSection() {
     return referenceCounts[ratingKey] ?? games.filter((g) => g.rating === ratingKey).length;
   };
 
+  const ratingStats = RATING_DISPLAY.map((r, i) => ({
+    id: `stat-${r.badgeFile}`,
+    badge: getRatingBadgePath(r.rating),
+    alt: `Rating ${r.rating} IGRS`,
+    rating: r.rating,
+    label: `Jumlah Gim Dengan\nrating ${r.rating}`,
+    ratingKey: r.rating,
+  }));
+
   return (
     <section id="tentang" aria-labelledby="tentang-heading" className="bg-white py-16 lg:py-24" ref={ref}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -89,14 +56,7 @@ export function AboutSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.45 }}
-          className="mb-10 text-center text-[clamp(2rem,4vw,3.25rem)] font-black leading-tight lg:mb-12"
-          style={{
-            background: 'linear-gradient(90deg, #7CD0B7 0%, #61C4A7 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-            color: 'transparent',
-          }}
+          className="mb-10 text-center text-[clamp(2rem,4vw,3.25rem)] font-black leading-tight text-transparent lg:mb-12 bg-gradient-to-r from-secondary to-[#61C4A7] bg-clip-text"
         >
           Tentang IGRS
         </motion.h2>
@@ -105,21 +65,15 @@ export function AboutSection() {
           initial={{ opacity: 0, y: 28 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.08 }}
-          className="mb-8 p-6 sm:p-9 lg:mb-10 lg:p-12"
-          style={{
-            borderRadius: 48,
-            background: 'var(--background)',
-            border: '1px solid rgba(191,202,186,0.3)',
-            boxShadow: '0px 1px 2px rgba(0,0,0,0.05)'
-          }}
+          className="mb-8 rounded-[48px] bg-background border border-border/30 shadow-sm p-6 sm:p-9 lg:mb-10 lg:p-12"
         >
           <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
             <div className="flex flex-col justify-center">
-              <h3 className="mb-4 text-xl font-black leading-snug sm:text-2xl lg:text-[1.75rem]" style={{ color: 'var(--primary)' }}>
-                <span style={{ color: 'var(--primary)' }}>IGRS</span> atau Klasifikasi Permainan Interaktif Elektronik{' '}
-                <span style={{ color: 'var(--primary)' }}>(KPIE)</span>
+              <h3 className="mb-4 text-xl font-black leading-snug text-primary sm:text-2xl lg:text-[1.75rem]">
+                <span className="text-primary">IGRS</span> atau Klasifikasi Permainan Interaktif Elektronik{' '}
+                <span className="text-primary">(KPIE)</span>
               </h3>
-              <p className="max-w-xl text-sm leading-relaxed sm:text-base" style={{ color: 'var(--muted-foreground)' }}>
+              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                 Sistem klasifikasi konten game resmi Indonesia, dikembangkan oleh Kementerian Komunikasi dan Digital RI
                 untuk melindungi anak dan mendukung distribusi game yang bertanggung jawab.
               </p>
@@ -148,7 +102,7 @@ export function AboutSection() {
           role="list"
           aria-label="Statistik jumlah game per kategori rating"
         >
-          {RATING_STATS.map((stat, i) => (
+          {ratingStats.map((stat, i) => (
             <motion.div
               key={stat.id}
               initial={{ opacity: 0, scale: 0.95 }}
@@ -172,14 +126,14 @@ export function AboutSection() {
 
 function NumberedItem({ item }) {
   return (
-    <div className="flex items-start gap-4 border-b py-3 last:border-b-0 sm:gap-6" style={{ borderColor: 'rgba(191,202,186,0.5)' }}>
-      <span className="select-none text-4xl font-black leading-none sm:text-5xl lg:text-6xl" aria-hidden="true" style={{ color: 'rgba(53,104,74,0.2)' }}>
+    <div className="flex items-start gap-4 border-b border-border/50 py-3 last:border-b-0 sm:gap-6">
+      <span className="select-none text-4xl font-black leading-none text-[rgba(53,104,74,0.2)] sm:text-5xl lg:text-6xl" aria-hidden="true">
         {item.id}
       </span>
 
       <div className="pt-0">
-        <h4 className="mb-1 text-base font-bold sm:text-lg" style={{ color: 'var(--card-foreground)' }}>{item.title}</h4>
-        <p className="text-xs leading-relaxed sm:text-sm" style={{ color: 'color-mix(in srgb, var(--muted-foreground) 80%, transparent)' }}>{item.description}</p>
+        <h4 className="mb-1 text-base font-bold text-card-foreground sm:text-lg">{item.title}</h4>
+        <p className="text-xs leading-relaxed text-muted-foreground/80 sm:text-sm">{item.description}</p>
       </div>
     </div>
   );

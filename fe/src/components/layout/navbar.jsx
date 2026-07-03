@@ -59,7 +59,7 @@ export function Navbar() {
                   <NavLink
                     key={link.path}
                     to={link.path}
-                    isActive={location.pathname === link.path}
+                    isActive={location.pathname === link.path || (link.path !== '/' && location.pathname.startsWith(link.path))}
                     showScrolled={showScrolled}
                   >
                     {link.label}
@@ -134,7 +134,7 @@ export function Navbar() {
 
                   <nav className="flex-1 space-y-2 overflow-y-auto p-4" aria-label="Navigasi mobile">
                     {NAV_LINKS.map((link) => (
-                      <MobileNavLink key={link.path} to={link.path} isActive={location.pathname === link.path}>
+                      <MobileNavLink key={link.path} to={link.path} isActive={location.pathname === link.path || (link.path !== '/' && location.pathname.startsWith(link.path))}>
                         {link.label}
                       </MobileNavLink>
                     ))}
@@ -169,8 +169,6 @@ export function Navbar() {
 }
 
 function NavLink({ to, children, isActive, showScrolled }) {
-  const isHomeActive = to === '/' && isActive;
-
   return (
     <Link
       to={to}
@@ -184,7 +182,7 @@ function NavLink({ to, children, isActive, showScrolled }) {
       )}
       style={
         isActive
-          ? { color: isHomeActive ? '#00C950' : 'var(--primary)' }
+          ? { color: 'var(--primary)' }
           : undefined
       }
     >

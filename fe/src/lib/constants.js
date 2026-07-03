@@ -1,4 +1,3 @@
-
 export const RATING_OPTIONS = ['SU', '7+', '13+', '15+', '18+']
 
 export const PLATFORM_LIST = [
@@ -35,14 +34,69 @@ export const CATEGORIES = [
 ]
 
 export const RATING_DISPLAY = [
-  { rating: 'SU', color: 'text-green-600 dark:text-green-400', bg: 'bg-green-100 dark:bg-green-900/30', text: 'Semua Umur' },
-  { rating: '7+', color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-100 dark:bg-blue-900/30', text: '7 Tahun ke Atas' },
-  { rating: '13+', color: 'text-yellow-600 dark:text-yellow-400', bg: 'bg-yellow-100 dark:bg-yellow-900/30', text: '13 Tahun ke Atas' },
-  { rating: '15+', color: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-100 dark:bg-orange-900/30', text: '15 Tahun ke Atas' },
-  { rating: '18+', color: 'text-red-600 dark:text-red-400', bg: 'bg-red-100 dark:bg-red-900/30', text: '18 Tahun ke Atas' },
+  { rating: 'SU', label: 'Semua Umur', badgeFile: '3', dotColor: 'bg-green-500', bgColor: 'bg-green-100' },
+  { rating: '7+', label: '7 Tahun ke Atas', badgeFile: '7', dotColor: 'bg-blue-500', bgColor: 'bg-blue-100' },
+  { rating: '13+', label: '13 Tahun ke Atas', badgeFile: '13', dotColor: 'bg-yellow-600', bgColor: 'bg-yellow-100' },
+  { rating: '15+', label: '15 Tahun ke Atas', badgeFile: '15', dotColor: 'bg-orange-500', bgColor: 'bg-orange-100' },
+  { rating: '18+', label: '18 Tahun ke Atas', badgeFile: '18', dotColor: 'bg-red-600', bgColor: 'bg-red-100' },
 ]
 
+export function getRatingBadgePath(rating) {
+  const map = { SU: '3', '7+': '7', '13+': '13', '15+': '15', '18+': '18' }
+  return `/images/icons/${map[rating] || rating.replace('+', '')}.png`
+}
+
+export const RATING_FILTERS = [
+  { value: 'SU', label: '3+ Semua usia', dotClass: 'bg-green-500' },
+  { value: '7+', label: '7+ tahun ke atas', dotClass: 'bg-blue-500' },
+  { value: '13+', label: '13+ tahun ke atas', dotClass: 'bg-yellow-600' },
+  { value: '15+', label: '15+ tahun ke atas', dotClass: 'bg-orange-500' },
+  { value: '18+', label: '18+ Dewasa saja', dotClass: 'bg-red-600' },
+]
+
+export const PLATFORM_DISPLAY = {
+  PC: 'PC / Windows',
+  PlayStation: 'Console',
+  Xbox: 'Console',
+  'Nintendo Switch': 'Console',
+  Android: 'Android',
+  iOS: 'iOS',
+}
+
+export const PLATFORM_FILTERS = ['Android', 'iOS', 'PC / Windows', 'Console']
+
+export const PLATFORM_FILTER_MAP = {
+  'PC / Windows': 'PC',
+  Console: ['PlayStation', 'Xbox', 'Nintendo Switch'],
+}
+
 export const STATUS_OPTIONS = [
-  { label: 'Published', value: 'published' },
-  { label: 'Draft', value: 'draft' },
+  { label: 'Terbit', value: 'published' },
+  { label: 'Konsep', value: 'draft' },
+]
+
+export const GENRE_LIST = [
+  'Action-Adventure',
+  'Action RPG',
+  'Adventure',
+  'Battle Royale',
+  'Endless Runner',
+  'Fighting',
+  'First-Person Shooter',
+  'Metroidvania',
+  'MMORPG',
+  'MOBA',
+  'Platform',
+  'Platformer',
+  'Puzzle',
+  'Roguelike',
+  'RPG',
+  'Sandbox',
+  'Simulation',
+  'Social Deduction',
+  'Sports',
+  'Strategy',
+  'Survival',
+  'Survival Horror',
+  'Tactical Shooter',
 ]

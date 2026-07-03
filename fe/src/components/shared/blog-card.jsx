@@ -54,10 +54,7 @@ export function BlogCard({ post, thumbnailSrc }) {
 
           <div className="absolute inset-0 bg-black/15" />
 
-          <div
-            className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded px-2 py-1"
-            style={{ background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(6px)' }}
-          >
+          <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded bg-black/40 px-2 py-1 backdrop-blur-sm">
             <Clock className="h-2.5 w-2.5 text-white" />
             <span className="text-xs font-bold leading-none text-white">{post.readTime}</span>
           </div>
@@ -71,19 +68,18 @@ export function BlogCard({ post, thumbnailSrc }) {
             >
               {post.category}
             </span>
-            <span style={{ color: 'rgba(63, 73, 61, 0.6)', fontSize: 13, lineHeight: '16px' }}>
+            <span className="text-[13px] leading-[16px] text-muted-foreground/60">
               {formattedDate}
             </span>
           </div>
 
           <h3
-            className="mb-8 text-xl font-bold line-clamp-2 transition-colors duration-200 group-hover:text-accent sm:text-2xl"
-            style={{ color: 'var(--card-foreground)', lineHeight: '25px' }}
+            className="mb-8 text-xl font-bold leading-[25px] text-card-foreground line-clamp-2 transition-colors duration-200 group-hover:text-accent sm:text-2xl"
           >
             {post.title}
           </h3>
 
-          <div className="mt-auto border-t pt-6" style={{ borderColor: 'rgba(191, 202, 186, 0.3)' }}>
+          <div className="mt-auto border-t border-border/30 pt-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span
@@ -92,7 +88,7 @@ export function BlogCard({ post, thumbnailSrc }) {
                 >
                   {getInitials(post.author)}
                 </span>
-                <span className="text-xs font-bold sm:text-sm" style={{ color: 'var(--card-foreground)', lineHeight: '16px' }}>
+                <span className="text-xs font-bold leading-[16px] text-card-foreground sm:text-sm">
                   {post.author}
                 </span>
               </div>

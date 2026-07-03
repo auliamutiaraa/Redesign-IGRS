@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useInView } from 'motion/react';
 import { ArrowRight, ChevronRight, Gamepad2, TrendingUp } from 'lucide-react';
 import { useAppContext } from '@/context/app-context';
-import { TRENDING_GAME_IDS, COVER_IMAGES } from '@/data/home-data';
+import { TRENDING_GAME_IDS } from '@/data/home-data';
 import { RATING_DISPLAY } from '@/lib/constants';
 import { RatingBadge } from '@/components/shared/rating-badge';
 import { Button } from '@/components/ui/button';
@@ -84,7 +84,7 @@ export function TrendingSection() {
 }
 
 function FeaturedCard({ game }) {
-  const coverUrl = COVER_IMAGES[game.title];
+  const coverUrl = game.coverUrl;
   const ratingInfo = RATING_DISPLAY.find((r) => r.rating === game.rating);
 
   return (
@@ -135,7 +135,7 @@ function FeaturedCard({ game }) {
 }
 
 function RankedCard({ game, index, iconBg, isInView }) {
-  const coverUrl = COVER_IMAGES[game.title];
+  const coverUrl = game.coverUrl;
 
   return (
     <motion.div

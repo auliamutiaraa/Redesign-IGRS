@@ -18,7 +18,7 @@ export function ContentCategoryCard({ category, className = '' }) {
 
   return (
     <Link
-      to="/rating-info"
+      to="/rating"
       aria-label={`Kategori konten: ${category.label}`}
       className={`group relative flex flex-col justify-end overflow-hidden rounded-[32px] p-8 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${className}`}
       style={{

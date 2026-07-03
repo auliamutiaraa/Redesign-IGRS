@@ -152,7 +152,7 @@ function QuickSearch({ games }) {
 
 export function DashboardLayout() {
   const location = useLocation();
-  const { games, logout, lastChange, addGame, updateGame, deleteGame, toggleStatus } = useAppContext();
+  const { games, logout, addGame, updateGame, deleteGame, toggleStatus } = useAppContext();
   const navigate = useNavigate();
   const mainRef = useRef(null);
 
@@ -175,8 +175,6 @@ export function DashboardLayout() {
   const [editingGame, setEditingGame] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [logoutConfirm, setLogoutConfirm] = useState(false);
-
-  const lastChangeRef = useRef(lastChange);
 
   const handleAdd = useCallback(
     (data) => {
@@ -256,10 +254,6 @@ export function DashboardLayout() {
     }
   }, []);
 
-  useEffect(() => {
-    lastChangeRef.current = lastChange;
-  }, [lastChange]);
-
   const goToGames = useCallback(() => navigate("/dashboard/games"), [navigate]);
 
   return (
@@ -279,7 +273,7 @@ export function DashboardLayout() {
             <QuickSearch games={games} />
 
             <div className="flex items-center gap-3 shrink-0">
-              <StatusIndicator games={games} lastChangeRef={lastChangeRef} />
+              <StatusIndicator games={games} />
             </div>
           </header>
 

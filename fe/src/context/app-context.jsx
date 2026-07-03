@@ -1,4 +1,4 @@
-import { createContext, useContext, useCallback, useMemo } from "react";
+import { createContext, useContext, useCallback, useMemo, useState } from "react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { INITIAL_GAMES } from "@/data/initial-games";
 import { generateId, nowISO } from "@/lib/utils";
@@ -21,6 +21,7 @@ const AppContext = createContext();
 export function AppContextProvider({ children }) {
   const [games, setGames] = useLocalStorage("igrs_games", INITIAL_GAMES);
   const [isLoggedIn, setIsLoggedIn] = useLocalStorage("igrs_auth", false);
+  const [lastChange, setLastChange] = useState(Date.now());
 
   const login = useCallback(
     (username, password) => {
@@ -45,6 +46,7 @@ export function AppContextProvider({ children }) {
         createdAt: nowISO(),
       };
       setGames((prev) => [newGame, ...prev]);
+      setLastChange(Date.now());
     },
     [setGames]
   );
@@ -52,6 +54,7 @@ export function AppContextProvider({ children }) {
   const updateGame = useCallback(
     (id, updated) => {
       setGames((prev) => prev.map((g) => (g.id === id ? { ...g, ...updated } : g)));
+      setLastChange(Date.now());
     },
     [setGames]
   );
@@ -59,6 +62,7 @@ export function AppContextProvider({ children }) {
   const deleteGame = useCallback(
     (id) => {
       setGames((prev) => prev.filter((g) => g.id !== id));
+      setLastChange(Date.now());
     },
     [setGames]
   );
@@ -68,6 +72,7 @@ export function AppContextProvider({ children }) {
       setGames((prev) =>
         prev.map((g) => (g.id === id ? { ...g, status: g.status === "published" ? "draft" : "published" } : g))
       );
+      setLastChange(Date.now());
     },
     [setGames]
   );
@@ -76,6 +81,7 @@ export function AppContextProvider({ children }) {
     () => ({
       games,
       isLoggedIn,
+      lastChange,
       login,
       logout,
       addGame,
@@ -83,7 +89,7 @@ export function AppContextProvider({ children }) {
       deleteGame,
       toggleStatus,
     }),
-    [games, isLoggedIn, login, logout, addGame, updateGame, deleteGame, toggleStatus]
+    [games, isLoggedIn, lastChange, login, logout, addGame, updateGame, deleteGame, toggleStatus]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
