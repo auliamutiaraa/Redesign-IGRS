@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 
 export const RATING_FILTERS = [
@@ -130,13 +131,13 @@ export function GameSidebar({ selectedRating, onRatingChange, selectedPlatforms,
         <p className="mb-4 font-hanken-grotesk text-base leading-6 text-[var(--muted-foreground)]">
           Tim ahli kami siap membantu memberikan edukasi dan solusi terbaik untuk Anda.
         </p>
-        <button
-          type="button"
+        <Link
+          to="/troubleshoot"
           className="inline-flex items-center gap-2 font-hanken-grotesk text-base font-bold leading-6 text-[var(--primary)] transition-opacity hover:opacity-80"
         >
           Konsultasi Sekarang
           <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
-        </button>
+        </Link>
       </div>
     </aside>
   );

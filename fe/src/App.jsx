@@ -7,6 +7,7 @@ import Dashboard from "@/pages/dashboard";
 import Games from "@/pages/games";
 import GameDetail from "@/pages/game-detail";
 import RatingInfo from "@/pages/rating-info";
+import KonsultasiAdiksi from "@/pages/konsultasi-adiksi";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 
@@ -26,6 +27,7 @@ function AppContent() {
         <Route path="/games/:id" element={<GameDetail />} />
         <Route path="/rating" element={<RatingInfo />} />
         <Route path="/rating/:kategori" element={<RatingInfo />} />
+        <Route path="/troubleshoot" element={<KonsultasiAdiksi />} />
         <Route path="/dashboard/*" element={<Dashboard />} />
       </Routes>
       {showLayout && <Footer />}
