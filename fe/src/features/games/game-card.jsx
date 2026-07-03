@@ -41,8 +41,8 @@ export function GameCard({ game }) {
           </div>
         )}
 
-        <div className="absolute left-3 top-3 rounded-[4px] bg-[#23908B] px-2 py-[2px]">
-          <span className="text-[9px] font-bold leading-[12px] text-white">BARU</span>
+        <div className="absolute left-3 top-3 rounded-[4px] bg-[var(--primary)] px-2 py-1">
+          <span className="text-[10px] font-bold leading-[15px] text-white">BARU</span>
         </div>
 
         <div className="absolute right-3 top-3 h-[34px] w-[34px]">
@@ -55,13 +55,13 @@ export function GameCard({ game }) {
       </div>
 
       <div className="p-4">
-        <h3 className="truncate text-base font-plus-jakarta-sans font-bold leading-[22px] text-[#1A1C1E]">{game.title}</h3>
+        <h3 className="truncate text-lg font-plus-jakarta-sans font-bold leading-[27px] text-[var(--card-foreground)]">{game.title}</h3>
 
         <div className="mt-1.5 flex flex-wrap items-center gap-1">
           {chips.map((chip) => (
             <span
               key={chip}
-              className="inline-flex items-center rounded-[4px] border border-[#BFCABA] bg-[#EEEEF0] px-2 py-[1.5px] font-hanken-grotesk text-[9px] font-bold leading-[13px] text-[#3F493D]"
+              className="inline-flex items-center rounded-[4px] border border-[#BFCABA] bg-[#EEEEF0] px-2 py-[2px] font-hanken-grotesk text-[10px] font-bold leading-[15px] text-[var(--muted-foreground)]"
             >
               {chip}
             </span>
@@ -70,7 +70,7 @@ export function GameCard({ game }) {
 
         <div className="mt-2 flex items-center justify-between text-[11px]">
           <span className="text-[#6F7A6C]">{game.developer}</span>
-          <span className="inline-flex items-center gap-1 text-[#23908B] font-hanken-grotesk font-bold text-[11px]">
+          <span className="inline-flex items-center gap-1 text-[var(--primary)] font-hanken-grotesk font-bold">
             Detail
             <ChevronRight className="h-3 w-3" strokeWidth={2.5} />
           </span>

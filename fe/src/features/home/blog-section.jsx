@@ -4,6 +4,7 @@ import { motion, useInView } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '@/data/home-data';
 import { BlogCard } from '@/components/shared/blog-card';
+import { Button } from '@/components/ui/button';
 
 const BLOG_THUMBNAILS = [
   '/images/icons/Gemini_Generated_Image_1ki8ih1ki8ih1ki8.png',
@@ -23,11 +24,11 @@ export function BlogSection() {
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="blog" aria-labelledby="blog-heading" className="relative overflow-hidden bg-white py-20 lg:py-28" ref={ref}>
+    <section id="blog" aria-labelledby="blog-heading" className="relative overflow-hidden bg-white py-16 lg:py-28" ref={ref}>
       <div className="pointer-events-none absolute select-none" aria-hidden="true">
         <div
-          className="absolute h-[932px] w-[931px] rounded-full opacity-50"
-          style={{ background: '#FF8D87', filter: 'blur(387.8px)', top: '292px', left: '1225px', transform: 'translateX(-50%)' }}
+          className="absolute h-[600px] w-[600px] rounded-full opacity-50 lg:h-[932px] lg:w-[931px]"
+          style={{ background: '#FF8D87', filter: 'blur(200px)', top: '292px', left: '1225px', transform: 'translateX(-50%)' }}
         />
       </div>
 
@@ -36,27 +37,27 @@ export function BlogSection() {
           initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+          className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
         >
           <div>
             <span
               className="mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1 font-medium uppercase leading-none tracking-wider"
-              style={{ background: 'rgba(35, 144, 139, 0.1)', color: '#23908B', fontSize: 15 }}
+              style={{ background: 'color-mix(in srgb, var(--primary) 10%, transparent)', color: 'var(--primary)', fontSize: 15 }}
             >
-              <span className="h-[6px] w-[6px] rounded-full" style={{ background: '#23908B' }} />
+              <span className="h-[6px] w-[6px] rounded-full" style={{ background: 'var(--primary)' }} />
               BLOG & PENGUMUMAN
             </span>
-            <h2 id="blog-heading" className="text-[40px] font-bold leading-tight" style={{ color: '#1A1C1E' }}>
+            <h2 id="blog-heading" className="text-3xl font-bold leading-tight sm:text-[40px]" style={{ color: 'var(--card-foreground)' }}>
               Terbaru dari IGRS
             </h2>
           </div>
           <Link
             to="/blog"
-            className="inline-flex shrink-0 items-center gap-2 text-xl font-semibold transition-all duration-200 hover:gap-3"
-            style={{ color: '#076E23' }}
+            className="inline-flex shrink-0 items-center gap-2 text-lg font-semibold transition-all duration-200 hover:gap-3 sm:text-xl"
+            style={{ color: 'var(--accent)' }}
           >
             Lihat semua
-            <ArrowRight className="h-5 w-5" style={{ color: '#076E23' }} />
+            <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" style={{ color: 'var(--accent)' }} />
           </Link>
         </motion.div>
 
@@ -78,24 +79,24 @@ export function BlogSection() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.4 }}
           className="mt-16 lg:mt-20"
-          style={{ borderRadius: 40, background: '#FDF8F1', boxShadow: '0px 4px 4px 0px rgba(7, 110, 35, 0.07)' }}
+          style={{ borderRadius: 40, background: 'var(--background)', boxShadow: '0px 4px 4px 0px rgba(7, 110, 35, 0.07)' }}
         >
           <div className="flex flex-col lg:flex-row">
-            <div className="px-10 py-10 lg:px-16 lg:py-16" style={{ width: 1085, maxWidth: '100%' }}>
-              <div className="flex flex-col gap-8">
+            <div className="flex-1 px-6 py-8 sm:px-10 sm:py-10 lg:px-14 lg:py-16">
+              <div className="flex flex-col gap-6 sm:gap-8">
                 <span
-                  className="inline-flex w-fit items-center px-4 py-1.5 text-sm font-semibold uppercase leading-none tracking-wider"
-                  style={{ background: 'rgba(35, 144, 139, 0.2)', color: '#23908B', borderRadius: 6, letterSpacing: '0.08em' }}
+                  className="inline-flex w-fit items-center px-3 py-1.5 text-xs font-semibold uppercase leading-none tracking-wider sm:px-4 sm:text-sm"
+                  style={{ background: 'color-mix(in srgb, var(--primary) 20%, transparent)', color: 'var(--primary)', borderRadius: 6, letterSpacing: '0.08em' }}
                 >
                   UNTUK DEVELOPER & PUBLISHER
                 </span>
 
                 <div className="flex flex-col gap-2">
-                  <h3 className="text-5xl font-bold leading-tight sm:text-6xl" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", lineHeight: '60px', color: '#3F493D' }}>
+                  <h3 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl" style={{ color: 'var(--muted-foreground)' }}>
                     Punya game?<br />
-                    <span style={{ color: '#23908B' }}>Daftarkan</span> sekarang.
+                    <span style={{ color: 'var(--primary)' }}>Daftarkan</span> sekarang.
                   </h3>
-                  <p className="max-w-lg text-xl font-medium leading-relaxed" style={{ color: '#3F493D' }}>
+                  <p className="max-w-lg text-base font-medium leading-relaxed sm:text-lg lg:text-xl" style={{ color: 'var(--muted-foreground)' }}>
                     Dapatkan rating resmi IGRS agar game Anda dapat didistribusikan secara legal di seluruh platform digital di Indonesia.
                   </p>
                 </div>
@@ -104,16 +105,16 @@ export function BlogSection() {
                   {DEVELOPER_TAGS.map((tag, i) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm"
+                      className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm"
                       style={{
                         background: 'rgba(255, 255, 255, 0.05)',
-                        borderColor: '#3F493D',
-                        color: '#3F493D',
-                        fontSize: i === 0 ? 13 : 12,
+                        borderColor: 'var(--muted-foreground)',
+                        color: 'var(--muted-foreground)',
+                        fontSize: i === 0 ? 12 : 11,
                         lineHeight: '16px',
                       }}
                     >
-                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style={{ color: '#076E23' }}>
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style={{ color: 'var(--accent)' }}>
                         <path d="M10 3L4.5 8.5L2 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       {tag}
@@ -123,34 +124,39 @@ export function BlogSection() {
               </div>
             </div>
 
-            <div className="flex shrink-0 flex-col items-center justify-center gap-5 px-8 py-12" style={{ width: 370, borderLeft: '1px solid rgba(255,255,255,0.1)' }}>
-              <Link
-                to="/login"
-                className="flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-xl font-bold text-white transition-all duration-200 hover:opacity-90"
-                style={{ background: '#23908B' }}
+            <div className="flex shrink-0 flex-col items-center justify-center gap-4 border-t border-white/20 px-6 py-10 sm:px-8 sm:py-12 lg:border-t-0 lg:border-l lg:px-10 lg:py-14 lg:w-[340px]">
+              <Button
+                asChild
+                className="w-full rounded-xl bg-[var(--primary)] px-6 py-6 text-lg font-bold text-white hover:brightness-90"
               >
-                <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
-                  <path d="M21 10H11M11 10L15 6M11 10L15 14M11 19C6.02944 19 2 14.9706 2 10C2 5.02944 6.02944 1 11 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                Daftarkan game saya
-              </Link>
-              <Link
-                to="/rating-info"
-                className="flex w-full items-center justify-center gap-2 rounded-xl border px-6 py-4 text-xl font-bold transition-all duration-200 hover:opacity-80"
+                <Link to="/login" className="flex items-center justify-center gap-2">
+                  <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
+                    <path d="M21 10H11M11 10L15 6M11 10L15 14M11 19C6.02944 19 2 14.9706 2 10C2 5.02944 6.02944 1 11 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  Daftarkan game saya
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="w-full rounded-xl border px-6 py-6 text-lg font-bold"
                 style={{
-                  background: 'rgba(63, 73, 61, 0.05)',
-                  borderColor: 'rgba(63, 73, 61, 0.1)',
-                  color: 'rgba(63, 73, 61, 0.8)',
+                  background: 'color-mix(in srgb, var(--muted-foreground) 5%, transparent)',
+                  borderColor: 'color-mix(in srgb, var(--muted-foreground) 10%, transparent)',
+                  color: 'color-mix(in srgb, var(--muted-foreground) 80%, transparent)',
                 }}
               >
-                <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
-                  <path d="M8 10V14M8 6.00999L8.01 6M15 10C15 14.9706 10.9706 19 6 19C3.5 19 1.24 17.91 0 16.17C0.999997 14.5 2 12.5 2 10C2 7.5 1 5.5 0 3.83C1.24 2.09 3.5 1 6 1C10.9706 1 15 5.02944 15 10Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                Lihat panduan pendaftaran
-              </Link>
-              <p className="text-center text-sm" style={{ color: 'rgba(63, 73, 61, 0.4)' }}>
+                <Link to="/rating-info" className="flex items-center justify-center gap-2">
+                  <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
+                    <path d="M8 10V14M8 6.00999L8.01 6M15 10C15 14.9706 10.9706 19 6 19C3.5 19 1.24 17.91 0 16.17C0.999997 14.5 2 12.5 2 10C2 7.5 1 5.5 0 3.83C1.24 2.09 3.5 1 6 1C10.9706 1 15 5.02944 15 10Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  Lihat panduan pendaftaran
+                </Link>
+              </Button>
+              <p className="text-center text-xs sm:text-sm" style={{ color: 'color-mix(in srgb, var(--muted-foreground) 40%, transparent)' }}>
                 Sudah punya akun?{' '}
-                <Link to="/login" className="font-medium underline underline-offset-2" style={{ color: '#23908B' }}>
+                <Link to="/login" className="font-medium underline underline-offset-2" style={{ color: 'var(--primary)' }}>
                   Masuk ke dashboard
                 </Link>
               </p>

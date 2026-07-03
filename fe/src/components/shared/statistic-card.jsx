@@ -1,20 +1,20 @@
 export function StatisticCard({ badge, alt, count, label }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2 sm:gap-3">
       {/* Badge image */}
       <img
         src={badge}
         alt={alt}
-        className="w-14 h-14 object-contain shrink-0"
+        className="h-10 w-10 object-contain shrink-0 sm:h-14 sm:w-14"
         loading="lazy"
       />
 
       {/* Angka + label */}
       <div>
-        <p className="text-2xl font-bold text-gray-900 leading-none mb-0.5">
+        <p className="text-lg font-bold text-gray-900 leading-none mb-0.5 sm:text-2xl">
           {count > 0 ? count.toLocaleString('id-ID') : '—'}
         </p>
-        <p className="text-[11px] text-gray-500 leading-tight whitespace-pre-line">
+        <p className="text-[10px] text-gray-500 leading-tight whitespace-pre-line sm:text-xs">
           {label}
         </p>
       </div>
