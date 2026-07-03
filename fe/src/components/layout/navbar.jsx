@@ -73,9 +73,9 @@ export function Navbar() {
             <Link
               to="/login"
               className={cn(
-                'hidden h-[44px] min-w-[108px] items-center justify-center rounded-full border px-4 text-base font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex xl:text-lg',
+                'hidden h-[52px] items-center justify-center rounded-[42px] border px-[23px] text-xl font-semibold leading-[28.34px] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex xl:text-2xl',
                 showScrolled
-                  ? 'border-[#034238]/25 text-[#034238] hover:bg-[#034238]/5'
+                  ? 'border-[#3F493D] text-[#3F493D] hover:bg-[#3F493D]/5'
                   : 'border-white text-white hover:bg-white/10',
               )}
             >
@@ -85,9 +85,9 @@ export function Navbar() {
             <Link
               to="/login"
               className={cn(
-                'hidden h-[44px] min-w-[108px] items-center justify-center rounded-full px-4 text-base font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex xl:text-lg',
+                'hidden h-[52px] items-center justify-center rounded-[50px] px-[38px] text-xl font-semibold leading-[28.34px] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex xl:text-2xl',
                 showScrolled
-                  ? 'bg-[#034238] text-white hover:bg-[#062f29]'
+                  ? 'bg-[#23908B] text-white hover:opacity-90'
                   : 'bg-white text-[#034238] hover:bg-white/90',
               )}
             >

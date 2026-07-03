@@ -13,10 +13,10 @@ export default function Games() {
       <Navbar />
 
       <main id="main-content" role="main" className="flex-1">
-        <div className="mx-auto w-full max-w-[1728px] px-4 pt-[76px] sm:px-6 lg:pt-[163px] lg:px-[80px] pb-16">
+        <div className="mx-auto w-full max-w-[1728px] px-4 pt-[76px] sm:px-6 lg:pt-[134px] lg:px-[105px] pb-16">
           <GameHero />
 
-          <div className="mt-[49px] flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-12 xl:gap-[54px]">
+          <div className="mt-[36px] flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-8">
             <GameSidebar />
             <div className="min-h-[400px] min-w-0 flex-1">
               <GameGrid games={games.filter((g) => g.status === 'published').slice(0, 12)} />

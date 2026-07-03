@@ -1,0 +1,64 @@
+import { Info } from 'lucide-react';
+
+function InfoRow({ label, children, valueColor }) {
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <span className="text-sm font-semibold leading-5 text-[#3F493D]">{label}</span>
+      <span className="text-right text-sm font-semibold leading-5" style={{ color: valueColor || '#1A1C1E' }}>{children}</span>
+    </div>
+  );
+}
+
+export function GameDetailInfo({ game }) {
+  const genre = game.genre || (game.categories || []).slice(0, 2).join(', ');
+
+  return (
+    <div className="rounded-[22px] border border-[#D9DDE0] bg-white shadow-[0_12px_48px_rgba(0,0,0,0.08)]">
+      <div className="flex items-center gap-3 rounded-t-[22px] bg-[#F4F7F5] px-5 py-4 border-b border-[#D9DDE0]">
+        <Info className="h-5 w-5 text-[#1A1C1E]" strokeWidth={1.5} />
+        <h3 className="text-base font-semibold leading-6 text-[#1A1C1E]">Informasi Game</h3>
+      </div>
+
+      <div className="space-y-5 px-5 py-5">
+        <InfoRow label="Penerbit">{game.publisher || '-'}</InfoRow>
+        <InfoRow label="Developer">{game.developer || '-'}</InfoRow>
+        <InfoRow label="Tahun Rilis">{game.releaseDate?.split('-')[0] || '-'}</InfoRow>
+        <InfoRow label="Genre">{genre || '-'}</InfoRow>
+
+        <div className="flex items-center justify-between gap-4">
+          <span className="text-sm font-semibold leading-5 text-[#3F493D]">Platform</span>
+          <div className="flex flex-wrap gap-2">
+            {(game.platforms || []).slice(0, 2).map((p) => (
+              <span
+                key={p}
+                className="inline-flex items-center rounded-[8px] border border-[#D9DDE0] bg-[#F4F7F5] px-2.5 py-1 text-[10px] font-semibold leading-4"
+                style={{ color: p === 'Android' ? '#23908B' : '#1A1C1E' }}
+              >
+                {p}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <InfoRow label="Harga" valueColor="#23908B">Gratis (F2P)</InfoRow>
+        <InfoRow label="Mode">Online Multiplayer</InfoRow>
+        <InfoRow label="Ukuran">~2.5 GB</InfoRow>
+
+        <div className="space-y-3 pt-9">
+          <a
+            href="#"
+            className="flex h-11 w-full items-center justify-center rounded-[12px] bg-[#1A1C1E] text-sm font-semibold leading-5 text-white transition-opacity hover:opacity-90"
+          >
+            Play Store
+          </a>
+          <a
+            href="#"
+            className="flex h-11 w-full items-center justify-center rounded-[12px] bg-[#1A1C1E] text-sm font-semibold leading-5 text-white transition-opacity hover:opacity-90"
+          >
+            App Store
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}

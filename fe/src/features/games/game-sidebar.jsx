@@ -31,16 +31,16 @@ export function GameSidebar() {
   };
 
   return (
-    <aside className="flex w-full flex-col gap-[28px] lg:w-[220px] lg:shrink-0 lg:mr-8">
+    <aside className="flex w-full flex-col gap-5 lg:w-[220px] lg:shrink-0 lg:mr-8">
       {/* Rating Filter */}
       <div className="rounded-[12px] border border-[#BFCABA] bg-white p-4 shadow-[0_4px_20px_0px_rgba(13,68,41,0.05)]">
-        <h3 className="mb-4 text-base font-bold uppercase leading-[14px] tracking-[0.0437em] text-[#3F493D]">
+        <h3 className="mb-4 text-sm font-bold uppercase leading-[14px] tracking-[0.0437em] text-[#3F493D]">
           RATING USIA
         </h3>
         <div className="flex flex-col gap-1">
           {/* Semua rating - active */}
           <div className="flex items-center justify-between rounded-[8px] bg-[rgba(35,144,139,0.1)] px-3 py-2">
-            <span className="text-base font-medium text-[#23908B]">Semua rating</span>
+            <span className="text-sm font-medium text-[#23908B]">Semua rating</span>
           </div>
           {RATING_FILTERS.map((filter) => (
             <button
@@ -52,7 +52,7 @@ export function GameSidebar() {
                 className="h-2 w-2 shrink-0 rounded-full"
                 style={{ backgroundColor: filter.dotColor }}
               />
-              <span className="text-base text-[#3F493D]">{filter.label}</span>
+              <span className="text-sm text-[#3F493D]">{filter.label}</span>
             </button>
           ))}
         </div>
@@ -60,7 +60,7 @@ export function GameSidebar() {
 
       {/* Platform Filter */}
       <div className="rounded-[12px] border border-[#BFCABA] bg-white p-4 shadow-[0_4px_20px_0px_rgba(13,68,41,0.05)]">
-        <h3 className="mb-4 text-base font-bold uppercase leading-[14px] tracking-[0.0437em] text-[#3F493D]">
+        <h3 className="mb-4 text-sm font-bold uppercase leading-[14px] tracking-[0.0437em] text-[#3F493D]">
           PLATFORM
         </h3>
         <div className="flex flex-col gap-4">
@@ -75,7 +75,7 @@ export function GameSidebar() {
                 onChange={() => togglePlatform(label)}
                 className="h-4 w-4 rounded-[4px] border border-[#6F7A6C] text-[#23908B] focus:ring-[#23908B]"
               />
-              <span className="text-base text-[#3F493D]">{label}</span>
+              <span className="text-sm text-[#3F493D]">{label}</span>
             </label>
           ))}
         </div>
@@ -85,7 +85,7 @@ export function GameSidebar() {
       <div className="flex flex-col gap-3">
         <button
           type="button"
-          className="w-full rounded-[8px] bg-[#23908B] py-3 text-center font-hanken-grotesk text-base font-bold leading-[14px] text-white transition-colors hover:opacity-90"
+          className="w-full rounded-[8px] bg-[#23908B] py-3 text-center font-hanken-grotesk text-sm font-bold leading-[14px] text-white transition-colors hover:opacity-90"
         >
           Terapkan Filter
         </button>
@@ -113,15 +113,15 @@ export function GameSidebar() {
             KONSULTASI ADIKSI
           </span>
         </div>
-        <h4 className="mb-1 font-hanken-grotesk text-base font-bold leading-6 text-[#1A1C1E]">
+        <h4 className="mb-1 font-hanken-grotesk text-sm font-bold leading-6 text-[#1A1C1E]">
           Butuh bantuan terkait adiksi game?
         </h4>
-        <p className="mb-4 font-hanken-grotesk text-base leading-6 text-[#3F493D]">
+        <p className="mb-4 font-hanken-grotesk text-sm leading-6 text-[#3F493D]">
           Tim ahli kami siap membantu memberikan edukasi dan solusi terbaik untuk Anda.
         </p>
         <button
           type="button"
-          className="inline-flex items-center gap-2 font-hanken-grotesk text-base font-bold leading-6 text-[#23908B] transition-opacity hover:opacity-80"
+          className="inline-flex items-center gap-2 font-hanken-grotesk text-sm font-bold leading-6 text-[#23908B] transition-opacity hover:opacity-80"
         >
           Konsultasi Sekarang
           <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
