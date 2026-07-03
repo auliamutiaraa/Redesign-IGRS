@@ -1,19 +1,23 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 
-const RATING_FILTERS = [
-  { label: '3+ Semua usia', dotColor: '#4CAF50' },
-  { label: '7+ tahun ke atas', dotColor: '#FFEB3B' },
-  { label: '13+ tahun ke atas', dotColor: '#2196F3' },
-  { label: '15+ tahun ke atas', dotColor: '#9C27B0' },
-  { label: '18+ Dewasa saja', dotColor: '#F44336' },
+export const RATING_FILTERS = [
+  { value: 'SU', label: '3+ Semua usia', dotColor: '#4CAF50' },
+  { value: '7+', label: '7+ tahun ke atas', dotColor: '#FFEB3B' },
+  { value: '13+', label: '13+ tahun ke atas', dotColor: '#2196F3' },
+  { value: '15+', label: '15+ tahun ke atas', dotColor: '#9C27B0' },
+  { value: '18+', label: '18+ Dewasa saja', dotColor: '#F44336' },
 ];
 
-const PLATFORMS = ['Android', 'iOS', 'PC / Windows', 'Console'];
+export const PLATFORMS = ['Android', 'iOS', 'PC / Windows', 'Console'];
 
-export function GameSidebar() {
-  const [selectedPlatforms, setSelectedPlatforms] = useState([]);
+export const PLATFORM_MAP = {
+  'PC / Windows': 'PC',
+  Console: ['PlayStation', 'Xbox', 'Nintendo Switch'],
+};
 
+export function GameSidebar({ selectedRating, onRatingChange, selectedPlatforms, onTogglePlatform, onApplyFilter, onReset }) {
   const platformState = useMemo(
     () => PLATFORMS.map((platform) => ({
       label: platform,
@@ -22,37 +26,43 @@ export function GameSidebar() {
     [selectedPlatforms],
   );
 
-  const togglePlatform = (platform) => {
-    setSelectedPlatforms((current) =>
-      current.includes(platform)
-        ? current.filter((item) => item !== platform)
-        : [...current, platform],
-    );
-  };
-
   return (
-    <aside className="flex w-full flex-col gap-[28px] lg:w-[220px] lg:shrink-0 lg:mr-8">
+    <aside className="flex w-full flex-col gap-5 lg:w-[220px] lg:shrink-0 lg:mr-8">
       {/* Rating Filter */}
       <div className="rounded-[12px] border border-[#BFCABA] bg-white p-4 shadow-[0_4px_20px_0px_rgba(13,68,41,0.05)]">
         <h3 className="mb-4 text-base font-bold uppercase leading-[14px] tracking-[0.0437em] text-[var(--muted-foreground)]">
           RATING USIA
         </h3>
         <div className="flex flex-col gap-1">
-          {/* Semua rating - active */}
-          <div className="flex items-center justify-between rounded-[8px] bg-[rgba(35,144,139,0.1)] px-3 py-2">
-            <span className="text-base font-medium text-[var(--primary)]">Semua rating</span>
-          </div>
+          <button
+            type="button"
+            onClick={() => onRatingChange(null)}
+            className={`flex w-full items-center justify-between rounded-[8px] px-3 py-2 text-left transition-colors ${
+              !selectedRating
+                ? 'bg-[rgba(35,144,139,0.1)]'
+                : 'hover:bg-[rgba(35,144,139,0.05)]'
+            }`}
+          >
+            <span className={`text-base font-medium ${!selectedRating ? 'text-[var(--primary)]' : 'text-[var(--muted-foreground)]'}`}>
+              Semua rating
+            </span>
+          </button>
           {RATING_FILTERS.map((filter) => (
             <button
-              key={filter.label}
+              key={filter.value}
               type="button"
-              className="flex w-full items-center gap-3 rounded-[8px] px-3 py-2 text-left transition-colors hover:bg-[rgba(35,144,139,0.05)]"
+              onClick={() => onRatingChange(filter.value)}
+              className={`flex w-full items-center gap-3 rounded-[8px] px-3 py-2 text-left transition-colors hover:bg-[rgba(35,144,139,0.05)] ${
+                selectedRating === filter.value ? 'bg-[rgba(35,144,139,0.1)]' : ''
+              }`}
             >
               <span
                 className="h-2 w-2 shrink-0 rounded-full"
                 style={{ backgroundColor: filter.dotColor }}
               />
-              <span className="text-base text-[var(--muted-foreground)]">{filter.label}</span>
+              <span className={`text-base ${selectedRating === filter.value ? 'font-medium text-[var(--primary)]' : 'text-[var(--muted-foreground)]'}`}>
+                {filter.label}
+              </span>
             </button>
           ))}
         </div>
@@ -72,7 +82,7 @@ export function GameSidebar() {
               <input
                 type="checkbox"
                 checked={checked}
-                onChange={() => togglePlatform(label)}
+                onChange={() => onTogglePlatform(label)}
                 className="h-4 w-4 rounded-[4px] border border-[#6F7A6C] text-[var(--primary)] focus:ring-[var(--primary)]"
               />
               <span className="text-base text-[var(--muted-foreground)]">{label}</span>
@@ -85,12 +95,14 @@ export function GameSidebar() {
       <div className="flex flex-col gap-3">
         <button
           type="button"
+          onClick={onApplyFilter}
           className="w-full rounded-[8px] bg-[var(--primary)] py-3 text-center font-hanken-grotesk text-base font-bold leading-[14px] text-white transition-colors hover:opacity-90"
         >
           Terapkan Filter
         </button>
         <button
           type="button"
+          onClick={onReset}
           className="w-full rounded-[8px] border border-[#BFCABA] py-3 text-center text-sm font-bold leading-[14px] text-[var(--muted-foreground)] transition-colors hover:bg-gray-50"
         >
           Reset
@@ -119,13 +131,13 @@ export function GameSidebar() {
         <p className="mb-4 font-hanken-grotesk text-base leading-6 text-[var(--muted-foreground)]">
           Tim ahli kami siap membantu memberikan edukasi dan solusi terbaik untuk Anda.
         </p>
-        <button
-          type="button"
+        <Link
+          to="/troubleshoot"
           className="inline-flex items-center gap-2 font-hanken-grotesk text-base font-bold leading-6 text-[var(--primary)] transition-opacity hover:opacity-80"
         >
           Konsultasi Sekarang
           <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
-        </button>
+        </Link>
       </div>
     </aside>
   );

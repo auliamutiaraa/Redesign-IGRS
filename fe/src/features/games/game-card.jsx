@@ -45,7 +45,7 @@ export function GameCard({ game }) {
           <span className="text-[10px] font-bold leading-[15px] text-white">BARU</span>
         </div>
 
-        <div className="absolute right-3 top-3 h-[36px] w-[36px]">
+        <div className="absolute right-3 top-3 h-[34px] w-[34px]">
           <img
             src={`/images/icons/${ratingNum}.png`}
             alt={game.rating}
@@ -57,7 +57,7 @@ export function GameCard({ game }) {
       <div className="p-4">
         <h3 className="truncate text-lg font-plus-jakarta-sans font-bold leading-[27px] text-[var(--card-foreground)]">{game.title}</h3>
 
-        <div className="mt-2 flex flex-wrap items-center gap-2">
+        <div className="mt-1.5 flex flex-wrap items-center gap-1">
           {chips.map((chip) => (
             <span
               key={chip}
@@ -68,7 +68,7 @@ export function GameCard({ game }) {
           ))}
         </div>
 
-        <div className="mt-3 flex items-center justify-between text-sm">
+        <div className="mt-2 flex items-center justify-between text-[11px]">
           <span className="text-[#6F7A6C]">{game.developer}</span>
           <span className="inline-flex items-center gap-1 text-[var(--primary)] font-hanken-grotesk font-bold">
             Detail

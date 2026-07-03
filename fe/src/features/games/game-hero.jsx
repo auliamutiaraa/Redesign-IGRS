@@ -31,7 +31,7 @@ export function GameHero() {
               placeholder="Cari gim, contoh: Subway Surfers..."
               className="flex-1 px-4 py-3 font-hanken-grotesk text-base text-[#6B7280] outline-none placeholder:text-[#6B7280]"
             />
-            <button className="ml-3 rounded-[35px] bg-[var(--ring)] px-4 py-2 font-hanken-grotesk text-sm font-bold leading-[14px] text-white transition-colors hover:bg-[color-mix(in srgb, var(--ring) 90%, black)]">
+            <button className="ml-3 rounded-[35px] bg-[#FE7303] px-8 py-3 font-hanken-grotesk text-sm font-bold leading-[14px] text-white transition-colors hover:bg-[#e76600]">
               Cari
             </button>
           </div>
