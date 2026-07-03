@@ -6,13 +6,15 @@ import LoginPage from "@/pages/login-page";
 import Dashboard from "@/pages/dashboard";
 import Games from "@/pages/games";
 import GameDetail from "@/pages/game-detail";
+import RatingInfo from "@/pages/rating-info";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 
 function AppContent() {
   const location = useLocation();
   const showLayout = !['/login'].includes(location.pathname) &&
-                     !location.pathname.startsWith('/dashboard');
+                     !location.pathname.startsWith('/dashboard') &&
+                     !location.pathname.startsWith('/rating');
 
   return (
     <>
@@ -22,6 +24,8 @@ function AppContent() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/games" element={<Games />} />
         <Route path="/games/:id" element={<GameDetail />} />
+        <Route path="/rating" element={<RatingInfo />} />
+        <Route path="/rating/:kategori" element={<RatingInfo />} />
         <Route path="/dashboard/*" element={<Dashboard />} />
       </Routes>
       {showLayout && <Footer />}

@@ -175,7 +175,7 @@ export const TRENDING_GAME_IDS = [
 export const NAV_LINKS = [
   { label: 'Beranda', path: '/' },
   { label: 'Game', path: '/games' },
-  { label: 'Informasi Rating', path: '/rating-info' },
+  { label: 'Informasi Rating', path: '/rating' },
   { label: 'Konsultasi Adiksi', path: '/troubleshoot' },
 ];
 
@@ -184,7 +184,7 @@ export const FOOTER_LINKS = {
   publisher: [
     { label: 'Daftarkan game', path: '/login' },
     { label: 'Dashboard', path: '/dashboard' },
-    { label: 'Panduan pendaftaran', path: '/rating-info' },
+    { label: 'Panduan pendaftaran', path: '/rating' },
     { label: 'Konsultasi', path: '/troubleshoot' },
   ],
   tentang: [

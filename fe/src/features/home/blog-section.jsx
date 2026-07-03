@@ -147,7 +147,7 @@ export function BlogSection() {
                   color: 'color-mix(in srgb, var(--muted-foreground) 80%, transparent)',
                 }}
               >
-                <Link to="/rating-info" className="flex items-center justify-center gap-2">
+                <Link to="/rating" className="flex items-center justify-center gap-2">
                   <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
                     <path d="M8 10V14M8 6.00999L8.01 6M15 10C15 14.9706 10.9706 19 6 19C3.5 19 1.24 17.91 0 16.17C0.999997 14.5 2 12.5 2 10C2 7.5 1 5.5 0 3.83C1.24 2.09 3.5 1 6 1C10.9706 1 15 5.02944 15 10Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>

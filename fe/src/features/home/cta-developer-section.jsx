@@ -69,7 +69,7 @@ export function CtaDeveloperSection() {
                 variant="outline"
                 className="rounded-full border border-white/20 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/20"
               >
-                <Link to="/rating-info" className="inline-flex items-center justify-center gap-2">
+                <Link to="/rating" className="inline-flex items-center justify-center gap-2">
                   Pelajari Lebih Lanjut
                 </Link>
               </Button>
