@@ -15,7 +15,7 @@ export function AboutSection() {
     return REFERENCE_COUNTS[ratingKey] ?? games.filter((g) => g.rating === ratingKey).length;
   };
 
-  const ratingStats = RATING_DISPLAY.map((r, i) => ({
+  const ratingStats = RATING_DISPLAY.map((r) => ({
     id: `stat-${r.badgeFile}`,
     badge: getRatingBadgePath(r.rating),
     alt: `Rating ${r.rating} IGRS`,
@@ -32,7 +32,7 @@ export function AboutSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.45 }}
-          className="mb-10 text-center text-[clamp(2rem,4vw,3.25rem)] font-black leading-tight text-transparent lg:mb-12 bg-gradient-to-r from-secondary to-[#61C4A7] bg-clip-text"
+          className="mb-10 text-center text-[clamp(2rem,4vw,3.25rem)] font-black leading-tight text-transparent lg:mb-12 bg-gradient-to-r from-secondary to-[var(--accent-teal)] bg-clip-text"
         >
           Tentang IGRS
         </motion.h2>
@@ -103,7 +103,7 @@ export function AboutSection() {
 function NumberedItem({ item }) {
   return (
     <div className="flex items-start gap-4 border-b border-border/50 py-3 last:border-b-0 sm:gap-6">
-      <span className="select-none text-4xl font-black leading-none text-[rgba(53,104,74,0.2)] sm:text-5xl lg:text-6xl" aria-hidden="true">
+      <span className="select-none text-4xl font-black leading-none text-[var(--accent-teal)]/20 sm:text-5xl lg:text-6xl" aria-hidden="true">
         {item.id}
       </span>
 

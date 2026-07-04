@@ -5,7 +5,7 @@ export async function getRatingCategories() {
   if (!shouldMock()) {
     try {
       return await request('GET', '/rating-categories');
-    } catch {}
+    } catch { /* fallback to mock */ }
   }
 
   return { data: RATING_CATEGORIES };
@@ -15,7 +15,7 @@ export async function getRatingDetail(id) {
   if (!shouldMock()) {
     try {
       return await request('GET', `/rating-categories/${id}`);
-    } catch {}
+    } catch { /* fallback to mock */ }
   }
 
   const category = RATING_CATEGORIES.find((c) => c.id === id);

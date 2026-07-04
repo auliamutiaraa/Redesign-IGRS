@@ -1,14 +1,12 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ChevronRight, Gamepad2, TrendingUp } from 'lucide-react';
-import { RATING_DISPLAY } from '@/data/ratings-data';
 import { PLATFORM_CHIP_MAP } from '@/data/games-data';
 import { Badge } from '@/components/ui/badge';
 import { RatingBadge } from '@/components/shared/rating-badge';
 
 export function FeaturedGameCard({ game }) {
   const coverUrl = game.coverUrl;
-  const ratingInfo = RATING_DISPLAY.find((r) => r.rating === game.rating);
 
   return (
     <Link
@@ -28,7 +26,7 @@ export function FeaturedGameCard({ game }) {
                        transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-[#144f57] to-[#0d2e36]
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--deep-teal)] to-[var(--deep-teal)]/80
                           flex items-center justify-center">
             <Gamepad2 className="h-16 w-16 text-white/20" />
           </div>
@@ -80,7 +78,7 @@ export function GridGameCard({ game }) {
   return (
     <Link
       to={`/games/${game.id}`}
-      className="group block w-full overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-transform duration-200 hover:-translate-y-1"
+      className="group block w-full overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-transform duration-200 hover:-translate-y-1"
     >
       <div className="relative aspect-[3/2] w-full overflow-hidden bg-muted md:aspect-[16/10]">
         {coverUrl ? (
@@ -91,7 +89,7 @@ export function GridGameCard({ game }) {
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#144f57] to-[#0d2e36]">
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--deep-teal)] to-[var(--deep-teal)]/80">
             <Gamepad2 className="h-10 w-10 text-white/20" />
           </div>
         )}
@@ -154,7 +152,7 @@ export function GameListItem({ game, index, isInView = true }) {
         className="group flex items-center gap-4 rounded-[32px] border border-border bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
         aria-label={`${game.title}`}
       >
-        <div className="relative shrink-0 w-20 h-20 rounded-[28px] overflow-hidden bg-slate-100 border border-border">
+        <div className="relative shrink-0 w-20 h-20 rounded-[28px] overflow-hidden bg-muted border border-border">
           {coverUrl ? (
             <img
               src={coverUrl}
@@ -162,17 +160,17 @@ export function GameListItem({ game, index, isInView = true }) {
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-slate-200">
-              <Gamepad2 className="h-5 w-5 text-slate-500" />
+            <div className="w-full h-full flex items-center justify-center bg-muted">
+              <Gamepad2 className="h-5 w-5 text-muted-foreground" />
             </div>
           )}
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="font-semibold text-sm text-slate-950 line-clamp-2">
+          <p className="font-semibold text-sm text-foreground line-clamp-2">
             {game.title}
           </p>
-          <p className="text-[11px] text-slate-500 mt-2 line-clamp-1">
+          <p className="text-[11px] text-muted-foreground mt-2 line-clamp-1">
             {game.platforms?.slice(0, 2).join(' · ')} • {game.developer}
           </p>
         </div>

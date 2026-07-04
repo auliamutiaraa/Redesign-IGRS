@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { RATING_OPTIONS, RATING_DISPLAY } from "@/data/ratings-data";
 import { PLATFORM_LIST, CATEGORIES, STATUS_OPTIONS, EMPTY_FORM, SORT_OPTIONS } from "@/data/games-data";
@@ -25,6 +25,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   Plus,
   Pencil,
@@ -348,17 +349,24 @@ function GamesPage({ games, onEdit, onDelete, onToggleStatus, onAdd }) {
 }
 
 function GameFormModal({ open, onClose, onSubmit, initialData }) {
-  const [form, setForm] = useState({ ...EMPTY_FORM });
-  const [errors, setErrors] = useState({});
-  const [coverPreview, setCoverPreview] = useState("");
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(o) => {
+        if (!o) onClose();
+      }}
+    >
+      <DialogContent key={initialData?.id || 'new'} className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
+        {open && <GameFormContent initialData={initialData} onSubmit={onSubmit} onClose={onClose} />}
+      </DialogContent>
+    </Dialog>
+  );
+}
 
-  useEffect(() => {
-    if (open) {
-      setForm(initialData ? { ...EMPTY_FORM, ...initialData } : { ...EMPTY_FORM });
-      setCoverPreview(initialData?.coverUrl || "");
-      setErrors({});
-    }
-  }, [open, initialData]);
+function GameFormContent({ initialData, onSubmit, onClose }) {
+  const [form, setForm] = useState(() => initialData ? { ...EMPTY_FORM, ...initialData } : { ...EMPTY_FORM });
+  const [errors, setErrors] = useState({});
+  const [coverPreview, setCoverPreview] = useState(() => initialData?.coverUrl || "");
 
   const set = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
 
@@ -391,9 +399,6 @@ function GameFormModal({ open, onClose, onSubmit, initialData }) {
   };
 
   const resetAndClose = () => {
-    setForm({ ...EMPTY_FORM });
-    setErrors({});
-    setCoverPreview("");
     onClose();
   };
 
@@ -404,263 +409,251 @@ function GameFormModal({ open, onClose, onSubmit, initialData }) {
   };
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(o) => {
-        if (!o) resetAndClose();
-      }}
-    >
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
-        <DialogHeader>
-          <DialogTitle className=" text-sm uppercase tracking-widest">
-            {initialData ? "Edit Game" : "Add New Game"}
-          </DialogTitle>
-          <DialogDescription className=" text-xs text-muted-foreground">
-            Fill in the game details below. All asterisk (*) fields are required.
-          </DialogDescription>
-        </DialogHeader>
+    <>
+      <DialogHeader>
+        <DialogTitle className=" text-sm uppercase tracking-widest">
+          {initialData ? "Edit Game" : "Add New Game"}
+        </DialogTitle>
+        <DialogDescription className=" text-xs text-muted-foreground">
+          Fill in the game details below. All asterisk (*) fields are required.
+        </DialogDescription>
+      </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-6 pt-2">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <Label className=" text-xs uppercase tracking-widest">
-                Title <span className="text-destructive">*</span>
-              </Label>
-              <Input
-                value={form.title}
-                onChange={(e) => set("title", e.target.value)}
-                placeholder="e.g. Resident Evil 4"
-                className={errors.title ? "border-destructive" : ""}
-              />
-              {errors.title && <p className=" text-destructive">{errors.title}</p>}
-            </div>
-            <div className="space-y-1.5">
-              <Label className=" text-xs uppercase tracking-widest">
-                Developer <span className="text-destructive">*</span>
-              </Label>
-              <Input
-                value={form.developer}
-                onChange={(e) => set("developer", e.target.value)}
-                placeholder="e.g. Capcom"
-                className={errors.developer ? "border-destructive" : ""}
-              />
-              {errors.developer && <p className=" text-destructive">{errors.developer}</p>}
-            </div>
+      <form onSubmit={handleSubmit} className="space-y-6 pt-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <Label className=" text-xs uppercase tracking-widest">
+              Title <span className="text-destructive">*</span>
+            </Label>
+            <Input
+              value={form.title}
+              onChange={(e) => set("title", e.target.value)}
+              placeholder="e.g. Resident Evil 4"
+              className={errors.title ? "border-destructive" : ""}
+            />
+            {errors.title && <p className=" text-destructive">{errors.title}</p>}
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <Label className=" text-xs uppercase tracking-widest">Publisher</Label>
-              <Input
-                value={form.publisher}
-                onChange={(e) => set("publisher", e.target.value)}
-                placeholder="e.g. Capcom"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <Label className=" text-xs uppercase tracking-widest">Release Date</Label>
-              <Input type="date" value={form.releaseDate} onChange={(e) => set("releaseDate", e.target.value)} />
-            </div>
+          <div className="space-y-1.5">
+            <Label className=" text-xs uppercase tracking-widest">
+              Developer <span className="text-destructive">*</span>
+            </Label>
+            <Input
+              value={form.developer}
+              onChange={(e) => set("developer", e.target.value)}
+              placeholder="e.g. Capcom"
+              className={errors.developer ? "border-destructive" : ""}
+            />
+            {errors.developer && <p className=" text-destructive">{errors.developer}</p>}
           </div>
+        </div>
 
-          <div className="border-t border-border" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <Label className=" text-xs uppercase tracking-widest">Publisher</Label>
+            <Input
+              value={form.publisher}
+              onChange={(e) => set("publisher", e.target.value)}
+              placeholder="e.g. Capcom"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label className=" text-xs uppercase tracking-widest">Release Date</Label>
+            <Input type="date" value={form.releaseDate} onChange={(e) => set("releaseDate", e.target.value)} />
+          </div>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-3">
-              <Label className=" text-xs uppercase tracking-widest">
-                Rating <span className="text-destructive">*</span>
-              </Label>
-              <div className="grid grid-cols-5 gap-2">
-                {RATING_OPTIONS.map((r) => {
-                  const info = RATING_DISPLAY.find((d) => d.rating === r);
-                  return (
-                    <button
-                      key={r}
-                      type="button"
-                      onClick={() => set("rating", r)}
-                      className={cn(
-                        "flex flex-col items-center gap-1 p-3 border transition-colors cursor-pointer rounded-[min(var(--radius-4xl),24px)]",
-                        form.rating === r
-                          ? "border-foreground bg-foreground text-background"
-                          : "border-border hover:border-ring bg-card"
-                      )}
-                    >
-                      <span className="font-bold text-lg tracking-tighter">{r}</span>
-                      <span className=" text-[9px] uppercase tracking-widest text-center leading-tight">
-                        {info?.text || ""}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-              {errors.rating && <p className=" text-destructive">{errors.rating}</p>}
-            </div>
+        <div className="border-t border-border" />
 
-            <div className="space-y-1.5">
-              <Label className=" text-xs uppercase tracking-widest">Status</Label>
-              <div className="flex gap-2">
-                {STATUS_OPTIONS.map((s) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="space-y-3">
+            <Label className=" text-xs uppercase tracking-widest">
+              Rating <span className="text-destructive">*</span>
+            </Label>
+            <div className="grid grid-cols-5 gap-2">
+              {RATING_OPTIONS.map((r) => {
+                const info = RATING_DISPLAY.find((d) => d.rating === r);
+                return (
                   <button
-                    key={s.value}
+                    key={r}
                     type="button"
-                    onClick={() => set("status", s.value)}
+                    onClick={() => set("rating", r)}
                     className={cn(
-                      "flex-1 py-3 border transition-colors text-xs uppercase tracking-widest cursor-pointer rounded-[min(var(--radius-4xl),24px)]",
-                      form.status === s.value
+                      "flex flex-col items-center gap-1 p-3 border transition-colors cursor-pointer rounded-[min(var(--radius-4xl),24px)]",
+                      form.rating === r
                         ? "border-foreground bg-foreground text-background"
                         : "border-border hover:border-ring bg-card"
                     )}
                   >
-                    {s.label}
+                    <span className="font-bold text-lg tracking-tighter">{r}</span>
+                    <span className=" text-[9px] uppercase tracking-widest text-center leading-tight">
+                      {info?.text || ""}
+                    </span>
                   </button>
-                ))}
-              </div>
+                );
+              })}
             </div>
-          </div>
-
-          <div className="border-t border-border" />
-
-          <div className="space-y-2">
-            <Label className={cn(" text-xs uppercase tracking-widest", errors.platforms && "text-destructive")}>
-              Platforms <span className="text-destructive">*</span>
-            </Label>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {PLATFORM_LIST.map((p) => (
-                <label
-                  key={p}
-                  className={cn(
-                    "flex items-center gap-3 px-4 py-3 border cursor-pointer transition-colors rounded-[min(var(--radius-4xl),24px)]",
-                    form.platforms.includes(p)
-                      ? "border-foreground bg-foreground text-background"
-                      : "border-border hover:border-ring bg-card"
-                  )}
-                >
-                  <Checkbox
-                    checked={form.platforms.includes(p)}
-                    onCheckedChange={() => toggleArray("platforms", p)}
-                    className="sr-only"
-                  />
-                  <span className=" text-xs font-bold">{p}</span>
-                </label>
-              ))}
-            </div>
-            {errors.platforms && <p className=" text-destructive">{errors.platforms}</p>}
-          </div>
-
-          <div className="space-y-2">
-            <Label className=" text-xs uppercase tracking-widest">Content Categories</Label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-              {CATEGORIES.map((c) => (
-                <label
-                  key={c.value}
-                  className={cn(
-                    "flex items-start gap-3 cursor-pointer p-3 border transition-colors rounded-[min(var(--radius-4xl),24px)]",
-                    form.categories.includes(c.value)
-                      ? "border-foreground bg-foreground/5"
-                      : "border-border hover:border-ring bg-card"
-                  )}
-                >
-                  <Checkbox
-                    checked={form.categories.includes(c.value)}
-                    onCheckedChange={() => toggleArray("categories", c.value)}
-                    className="mt-0.5"
-                  />
-                  <div>
-                    <span className=" text-xs font-bold block">{c.label}</span>
-                    <span className=" text-muted-foreground">{c.description}</span>
-                  </div>
-                </label>
-              ))}
-            </div>
-            {form.categories.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 mt-2">
-                <span className=" text-muted-foreground tracking-widest">Selected: </span>
-                {form.categories.map((c) => (
-                  <span
-                    key={c}
-                    className=" px-1.5 py-0.5 border border-border bg-card rounded-[min(var(--radius-4xl),24px)]"
-                  >
-                    {c}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="border-t border-border" />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="md:col-span-2 space-y-1.5">
-              <Label className=" text-xs uppercase tracking-widest">Description</Label>
-              <Textarea
-                value={form.description}
-                onChange={(e) => set("description", e.target.value)}
-                rows={5}
-                placeholder="Game description, storyline, gameplay highlights..."
-                className="resize-none"
-              />
-              <div className="flex justify-between items-center">
-                <p className=" text-muted-foreground">
-                  {form.description.length > 0
-                    ? `${form.description.length} characters`
-                    : "Write a compelling description"}
-                </p>
-                <span className={cn("", form.description.length > 500 ? "text-destructive" : "text-muted-foreground")}>
-                  {form.description.length}/500
-                </span>
-              </div>
-              {form.description.length > 500 && (
-                <p className=" text-destructive">Description too long (max 500 characters)</p>
-              )}
-            </div>
-            <div className="space-y-1.5">
-              <Label className=" text-xs uppercase tracking-widest">Cover Preview</Label>
-              <div className="aspect-3/4 border border-border bg-muted overflow-hidden rounded-[min(var(--radius-4xl),24px)] flex items-center justify-center relative">
-                {coverPreview ? (
-                  <img
-                    src={coverPreview}
-                    alt="Cover preview"
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
-                ) : (
-                  <div className="flex flex-col items-center gap-2 text-muted-foreground">
-                    <Gamepad2 className="h-8 w-8" />
-                    <span className=" text-[9px] text-center px-2">No cover image</span>
-                  </div>
-                )}
-              </div>
-            </div>
+            {errors.rating && <p className=" text-destructive">{errors.rating}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label className=" text-xs uppercase tracking-widest">Cover Image URL</Label>
-            <Input value={form.coverUrl} onChange={handleCoverChange} placeholder="https://example.com/cover.jpg" />
-            {form.coverUrl && (
-              <p className=" text-muted-foreground break-all">
-                {coverPreview === form.coverUrl ? "✓ Image loaded" : "Enter valid image URL for preview"}
+            <Label className=" text-xs uppercase tracking-widest">Status</Label>
+            <ToggleGroup
+              type="single"
+              value={form.status}
+              onValueChange={(v) => v && set("status", v)}
+              className="w-full"
+            >
+              {STATUS_OPTIONS.map((s) => (
+                <ToggleGroupItem key={s.value} value={s.value} className="flex-1 text-xs uppercase tracking-widest">
+                  {s.label}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </div>
+        </div>
+
+        <div className="border-t border-border" />
+
+        <div className="space-y-2">
+          <Label className={cn(" text-xs uppercase tracking-widest", errors.platforms && "text-destructive")}>
+            Platforms <span className="text-destructive">*</span>
+          </Label>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            {PLATFORM_LIST.map((p) => (
+              <label
+                key={p}
+                className={cn(
+                  "flex items-center gap-3 px-4 py-3 border cursor-pointer transition-colors rounded-[min(var(--radius-4xl),24px)]",
+                  form.platforms.includes(p)
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border hover:border-ring bg-card"
+                )}
+              >
+                <Checkbox
+                  checked={form.platforms.includes(p)}
+                  onCheckedChange={() => toggleArray("platforms", p)}
+                  className="sr-only"
+                />
+                <span className=" text-xs font-bold">{p}</span>
+              </label>
+            ))}
+          </div>
+          {errors.platforms && <p className=" text-destructive">{errors.platforms}</p>}
+        </div>
+
+        <div className="space-y-2">
+          <Label className=" text-xs uppercase tracking-widest">Content Categories</Label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            {CATEGORIES.map((c) => (
+              <label
+                key={c.value}
+                className={cn(
+                  "flex items-start gap-3 cursor-pointer p-3 border transition-colors rounded-[min(var(--radius-4xl),24px)]",
+                  form.categories.includes(c.value)
+                    ? "border-foreground bg-foreground/5"
+                    : "border-border hover:border-ring bg-card"
+                )}
+              >
+                <Checkbox
+                  checked={form.categories.includes(c.value)}
+                  onCheckedChange={() => toggleArray("categories", c.value)}
+                  className="mt-0.5"
+                />
+                <div>
+                  <span className=" text-xs font-bold block">{c.label}</span>
+                  <span className=" text-muted-foreground">{c.description}</span>
+                </div>
+              </label>
+            ))}
+          </div>
+          {form.categories.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 mt-2">
+              <span className=" text-muted-foreground tracking-widest">Selected: </span>
+              {form.categories.map((c) => (
+                <span
+                  key={c}
+                  className=" px-1.5 py-0.5 border border-border bg-card rounded-[min(var(--radius-4xl),24px)]"
+                >
+                  {c}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="border-t border-border" />
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="md:col-span-2 space-y-1.5">
+            <Label className=" text-xs uppercase tracking-widest">Description</Label>
+            <Textarea
+              value={form.description}
+              onChange={(e) => set("description", e.target.value)}
+              rows={5}
+              placeholder="Game description, storyline, gameplay highlights..."
+              className="resize-none"
+            />
+            <div className="flex justify-between items-center">
+              <p className=" text-muted-foreground">
+                {form.description.length > 0
+                  ? `${form.description.length} characters`
+                  : "Write a compelling description"}
               </p>
+              <span className={cn("", form.description.length > 500 ? "text-destructive" : "text-muted-foreground")}>
+                {form.description.length}/500
+              </span>
+            </div>
+            {form.description.length > 500 && (
+              <p className=" text-destructive">Description too long (max 500 characters)</p>
             )}
           </div>
-
-          <div className="flex items-center justify-between pt-4 border-t border-border">
-            <div className=" text-muted-foreground">
-              {form.title ? `Ready to "${form.title}"` : "Fill in the game details"}
-            </div>
-            <div className="flex items-center gap-3">
-              <Button type="button" variant="outline" onClick={resetAndClose} className=" text-xs">
-                Cancel
-              </Button>
-              <Button type="submit" className=" text-xs">
-                {initialData ? "Update Game" : "Add Game"}
-              </Button>
+          <div className="space-y-1.5">
+            <Label className=" text-xs uppercase tracking-widest">Cover Preview</Label>
+            <div className="aspect-3/4 border border-border bg-muted overflow-hidden rounded-[min(var(--radius-4xl),24px)] flex items-center justify-center relative">
+              {coverPreview ? (
+                <img
+                  src={coverPreview}
+                  alt="Cover preview"
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                />
+              ) : (
+                <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                  <Gamepad2 className="h-8 w-8" />
+                  <span className=" text-[9px] text-center px-2">No cover image</span>
+                </div>
+              )}
             </div>
           </div>
-        </form>
-      </DialogContent>
-    </Dialog>
+        </div>
+
+        <div className="space-y-1.5">
+          <Label className=" text-xs uppercase tracking-widest">Cover Image URL</Label>
+          <Input value={form.coverUrl} onChange={handleCoverChange} placeholder="https://example.com/cover.jpg" />
+          {form.coverUrl && (
+            <p className=" text-muted-foreground break-all">
+              {coverPreview === form.coverUrl ? "✓ Image loaded" : "Enter valid image URL for preview"}
+            </p>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between pt-4 border-t border-border">
+          <div className=" text-muted-foreground">
+            {form.title ? `Ready to "${form.title}"` : "Fill in the game details"}
+          </div>
+          <div className="flex items-center gap-3">
+            <Button type="button" variant="outline" onClick={resetAndClose} className=" text-xs">
+              Cancel
+            </Button>
+            <Button type="submit" className=" text-xs">
+              {initialData ? "Update Game" : "Add Game"}
+            </Button>
+          </div>
+        </div>
+      </form>
+    </>
   );
 }
 

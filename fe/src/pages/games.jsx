@@ -21,7 +21,6 @@ function matchPlatform(gamePlatforms, selectedPlatforms) {
 
 export default function Games() {
   const { data: gamesData } = useGames({});
-  const allGames = gamesData?.data ?? [];
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-60px' });
   const [searchParams, setSearchParams] = useSearchParams();
@@ -48,7 +47,7 @@ export default function Games() {
   }, []);
 
   useEffect(() => {
-    setSearchInput(urlQuery);
+    queueMicrotask(() => setSearchInput(urlQuery));
   }, [urlQuery]);
 
   const handleSearch = useCallback((e) => {
@@ -62,14 +61,15 @@ export default function Games() {
   }, [searchInput, setSearchParams]);
 
   const filteredGames = useMemo(() => {
-    const published = allGames.filter((g) => g.status === 'published');
+    const list = gamesData?.data ?? [];
+    const published = list.filter((g) => g.status === 'published');
     return published.filter((g) => {
       if (selectedRating && g.rating !== selectedRating) return false;
       if (!matchPlatform(g.platforms, appliedPlatforms)) return false;
       if (urlQuery && !g.title.toLowerCase().includes(urlQuery.toLowerCase())) return false;
       return true;
     });
-  }, [allGames, selectedRating, appliedPlatforms, urlQuery]);
+  }, [gamesData, selectedRating, appliedPlatforms, urlQuery]);
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden bg-white">

@@ -11,10 +11,10 @@ export function StatisticCard({ badge, alt, count, label }) {
 
       {/* Angka + label */}
       <div>
-        <p className="text-lg font-bold text-gray-900 leading-none mb-0.5 sm:text-2xl">
+        <p className="text-lg font-bold text-foreground leading-none mb-0.5 sm:text-2xl">
           {count > 0 ? count.toLocaleString('id-ID') : '—'}
         </p>
-        <p className="text-[10px] text-gray-500 leading-tight whitespace-pre-line sm:text-xs">
+        <p className="text-[10px] text-muted-foreground leading-tight whitespace-pre-line sm:text-xs">
           {label}
         </p>
       </div>

@@ -13,7 +13,7 @@ export function GameDetailHero({ game }) {
           {coverUrl ? (
             <img src={coverUrl} alt={game.title} className="h-full w-full object-cover" />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/70 to-[#0d2e36]">
+            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/70 to-[var(--deep-teal)]">
               <Gamepad2 className="h-12 w-12 text-white/20" />
             </div>
           )}

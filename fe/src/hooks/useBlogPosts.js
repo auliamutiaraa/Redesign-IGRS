@@ -8,7 +8,6 @@ export function useBlogPosts() {
 
   useEffect(() => {
     let cancelled = false;
-    setIsLoading(true);
     getBlogPosts().then((res) => {
       if (!cancelled) {
         setData(res);

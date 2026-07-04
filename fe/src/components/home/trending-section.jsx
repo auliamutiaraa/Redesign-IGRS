@@ -27,7 +27,7 @@ export function TrendingSection({ featuredGame, listGames = [] }) {
           className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
         >
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-[0.0875em] text-[#80DB81] sm:text-sm">
+            <span className="text-xs font-extrabold uppercase tracking-[0.0875em] text-[var(--brand-green)] sm:text-sm">
               Trending Minggu Ini
             </span>
             <h2 className="mt-1 text-2xl font-bold text-card-foreground sm:text-3xl lg:text-[40px] lg:leading-[41.6px]">Paling Banyak Dicari</h2>
@@ -91,7 +91,7 @@ function FeaturedCard({ game }) {
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       ) : (
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#144f57] to-[#0d2e36]">
+        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[var(--deep-teal)] to-[var(--deep-teal)]/80">
           <Gamepad2 className="h-12 w-12 text-white/20 sm:h-16 sm:w-16" />
         </div>
       )}
@@ -100,7 +100,7 @@ function FeaturedCard({ game }) {
 
       <div className="absolute left-4 right-4 top-4 flex items-start justify-between sm:left-6 sm:right-6 sm:top-6">
         <div className="flex items-center gap-2 rounded-[16px] bg-white/15 p-2 backdrop-blur-[6px] sm:p-3">
-          <TrendingUp className="h-4 w-4 text-[#80DB81] sm:h-5 sm:w-5" />
+          <TrendingUp className="h-4 w-4 text-[var(--brand-green)] sm:h-5 sm:w-5" />
           <span className="text-xs font-bold text-white sm:text-sm">Top Trending</span>
         </div>
         <div className="flex items-center gap-2 rounded-[16px] bg-white/90 px-3 py-1.5 shadow-sm sm:px-4 sm:py-2">
@@ -117,7 +117,7 @@ function FeaturedCard({ game }) {
         <h3 className="mb-2 text-2xl font-bold text-white sm:text-3xl lg:text-4xl xl:text-[48px] xl:leading-[48px]">{game.title}</h3>
         <p className="mb-1 text-xs leading-[20px] text-white/60 sm:text-sm">{game.platforms?.slice(0, 2).join(' · ')}</p>
         <p className="mb-4 line-clamp-2 text-xs leading-[20px] text-white/60 sm:mb-6 sm:text-sm">{game.description}</p>
-        <span className="inline-flex items-center gap-2 text-sm font-normal leading-[24px] text-[#80DB81] transition-all duration-300 group-hover:gap-3 sm:text-base">
+        <span className="inline-flex items-center gap-2 text-sm font-normal leading-[24px] text-[var(--brand-green)] transition-all duration-300 group-hover:gap-3 sm:text-base">
           Lihat selengkapnya
           <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4" />
         </span>

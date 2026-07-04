@@ -8,7 +8,6 @@ export function useDashboard() {
 
   useEffect(() => {
     let cancelled = false;
-    setIsLoading(true);
     getDashboard().then((res) => {
       if (!cancelled) {
         setData(res);

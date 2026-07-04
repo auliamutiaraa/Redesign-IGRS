@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import { useAppContext } from "@/context/app-context";
 import { useGames, createGame as createGameApi, updateGame as updateGameApi, deleteGame as deleteGameApi, toggleGameStatus as toggleGameStatusApi } from "@/hooks/useGames";
@@ -92,7 +92,7 @@ function QuickSearch({ games }) {
   );
 
   const selectGame = useCallback(
-    (id) => {
+    () => {
       setQuery("");
       setResults([]);
       setFocused(false);
@@ -153,9 +153,9 @@ function QuickSearch({ games }) {
 
 export function DashboardLayout() {
   const location = useLocation();
-  const { isLoggedIn, logout } = useAppContext();
+  const { logout } = useAppContext();
   const { data: gamesData } = useGames({});
-  const games = gamesData?.data ?? [];
+  const games = useMemo(() => gamesData?.data ?? [], [gamesData]);
   const navigate = useNavigate();
   const mainRef = useRef(null);
 
@@ -185,7 +185,7 @@ export function DashboardLayout() {
       setFormOpen(false);
       toast.success("Game added successfully");
     },
-    [createGameApi]
+    []
   );
 
   const handleEdit = useCallback(
@@ -195,7 +195,7 @@ export function DashboardLayout() {
       setFormOpen(false);
       toast.success("Game updated successfully");
     },
-    [editingGame, updateGameApi]
+    [editingGame]
   );
 
   const handleDelete = useCallback(async () => {
@@ -204,7 +204,7 @@ export function DashboardLayout() {
       toast.warning(`"${deleteTarget.title}" deleted`);
       setDeleteTarget(null);
     }
-  }, [deleteTarget, deleteGameApi]);
+  }, [deleteTarget]);
 
   const openEdit = useCallback(
     (id) => {
@@ -226,7 +226,7 @@ export function DashboardLayout() {
         toast.info(`"${game.title}" ${action}`);
       }
     },
-    [games, toggleGameStatusApi]
+    [games]
   );
 
   const openAddNew = useCallback(() => {
@@ -255,7 +255,7 @@ export function DashboardLayout() {
     if (isDark !== isDarkClass) {
       document.documentElement.classList.toggle("dark", isDark);
     }
-  }, []);
+  }, [isDark]);
 
   const goToGames = useCallback(() => navigate("/dashboard/games"), [navigate]);
 

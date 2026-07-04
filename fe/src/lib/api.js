@@ -44,7 +44,7 @@ function loadMockGames() {
   try {
     const raw = localStorage.getItem('igrs_games');
     if (raw) return JSON.parse(raw);
-  } catch {}
+  } catch { /* localStorage unavailable */ }
   return null;
 }
 
@@ -52,7 +52,7 @@ function saveMockGames(games) {
   try {
     localStorage.setItem('igrs_games', JSON.stringify(games));
     localStorage.setItem('igrs_last_change', String(Date.now()));
-  } catch {}
+  } catch { /* localStorage unavailable */ }
 }
 
 export { loadMockGames, saveMockGames };

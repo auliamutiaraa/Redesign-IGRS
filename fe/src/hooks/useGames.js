@@ -1,14 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import * as gameApi from "@/lib/api/game";
 
 export function useGames(filters = {}) {
+  const filtersKey = useMemo(() => JSON.stringify(filters), [filters]);
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    setIsLoading(true);
     gameApi.getGames(filters).then((res) => {
       if (!cancelled) {
         setData(res);
@@ -21,7 +21,8 @@ export function useGames(filters = {}) {
       }
     });
     return () => { cancelled = true; };
-  }, [JSON.stringify(filters)]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filtersKey]);
 
   return { data, isLoading, error };
 }
@@ -34,7 +35,6 @@ export function useGame(id) {
   useEffect(() => {
     if (!id) return;
     let cancelled = false;
-    setIsLoading(true);
     gameApi.getGame(id).then((res) => {
       if (!cancelled) {
         setData(res);

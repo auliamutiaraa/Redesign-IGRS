@@ -2,9 +2,9 @@ function PillBadge({ text }) {
   return (
     <div className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-[6px]">
       <svg width="11.67" height="11.67" viewBox="0 0 12 12" fill="none">
-        <circle cx="6" cy="6" r="6" fill="#4CAF50" />
+        <circle cx="6" cy="6" r="6" fill="var(--accent)" />
       </svg>
-      <span className="text-xs leading-3 font-medium text-[#4CAF50]">{text}</span>
+      <span className="text-xs leading-3 font-medium text-[var(--accent)]">{text}</span>
     </div>
   );
 }

@@ -13,7 +13,7 @@ export async function login(username, password) {
       localStorage.setItem('igrs_auth', 'true');
       localStorage.setItem('igrs_user', JSON.stringify(result.user));
       return result;
-    } catch {}
+    } catch { /* fallback to mock */ }
   }
 
   if (username === 'admin' && password === MOCK_PASS) {
@@ -28,7 +28,7 @@ export async function logout() {
   if (!shouldMock()) {
     try {
       await request('POST', '/auth/logout');
-    } catch {}
+    } catch { /* fallback to mock */ }
   }
 
   localStorage.removeItem('igrs_auth');
@@ -41,7 +41,7 @@ export async function getMe() {
   if (!shouldMock()) {
     try {
       return await request('GET', '/auth/me');
-    } catch {}
+    } catch { /* fallback to mock */ }
   }
 
   const raw = localStorage.getItem('igrs_user');

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronRight, Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '@/data/home-data';
@@ -23,7 +23,10 @@ export function Navbar() {
   }, []);
 
   // Close mobile menu on route change
+  const prevPath = useRef(location.pathname);
   useEffect(() => {
+    if (prevPath.current === location.pathname) return;
+    prevPath.current = location.pathname;
     setMobileOpen(false);
   }, [location.pathname]);
 

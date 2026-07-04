@@ -36,7 +36,7 @@ function applyFilters(games, params) {
       if (trendingIds.length) {
         result = trendingIds.map((id) => result.find((g) => g.id === id)).filter(Boolean);
       }
-    } catch {}
+    } catch { /* JSON parse failure — ignore */ }
   }
 
   if (params.sort) {
@@ -57,7 +57,7 @@ export async function getGames(params = {}) {
   if (!shouldMock()) {
     try {
       return await request('GET', '/games', { params });
-    } catch {}
+    } catch { /* fallback to mock */ }
   }
 
   const games = loadFallbackGames();
@@ -73,7 +73,7 @@ export async function getGame(id) {
   if (!shouldMock()) {
     try {
       return await request('GET', `/games/${id}`);
-    } catch {}
+    } catch { /* fallback to mock */ }
   }
 
   const games = loadFallbackGames();
@@ -86,7 +86,7 @@ export async function createGame(data) {
   if (!shouldMock()) {
     try {
       return await request('POST', '/games', { body: data });
-    } catch {}
+    } catch { /* fallback to mock */ }
   }
 
   const games = loadFallbackGames();
@@ -103,7 +103,7 @@ export async function updateGame(id, data) {
   if (!shouldMock()) {
     try {
       return await request('PUT', `/games/${id}`, { body: data });
-    } catch {}
+    } catch { /* fallback to mock */ }
   }
 
   const games = loadFallbackGames();
@@ -116,7 +116,7 @@ export async function deleteGame(id) {
   if (!shouldMock()) {
     try {
       return await request('DELETE', `/games/${id}`);
-    } catch {}
+    } catch { /* fallback to mock */ }
   }
 
   const games = loadFallbackGames();

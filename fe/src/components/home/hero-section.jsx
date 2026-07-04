@@ -44,8 +44,8 @@ export function HeroSection() {
           transition={{ duration: 0.45 }}
           className="flex w-full max-w-190 flex-col items-start gap-6 sm:gap-8"
         >
-          <span className="inline-flex h-7 items-center gap-2 rounded-full border border-[#7C4DFF] bg-[#7C4DFF]/8 px-3 text-xs font-bold text-[#7C4DFF] backdrop-blur sm:px-4 sm:text-sm">
-            <span className="h-2 w-2 rounded-full bg-[#7C4DFF]" />
+          <span className="inline-flex h-7 items-center gap-2 rounded-full border border-[var(--brand-purple)] bg-[var(--brand-purple)]/8 px-3 text-xs font-bold text-[var(--brand-purple)] backdrop-blur sm:px-4 sm:text-sm">
+            <span className="h-2 w-2 rounded-full bg-[var(--brand-purple)]" />
             Portal Resmi Rating Gim Indonesia
           </span>
 
@@ -145,11 +145,11 @@ function HeroDecorations() {
     <div className="pointer-events-none absolute inset-0 z-10 select-none overflow-hidden" aria-hidden="true">
       <CheckerPattern className="left-0 top-0 opacity-55" />
       <CheckerPattern className="bottom-16 left-0 opacity-35" />
-      <DecorCross className="left-[16%] top-[10%] text-[#7C4DFF]/70" />
-      <DecorCross className="bottom-[12%] left-[17%] text-[#7C4DFF]/70" />
-      <DecorSquare className="left-[35%] top-[13%] border-[#CC4848]/60" />
-      <DecorSquare className="bottom-[28%] left-1/2 border-[#CC4848]/60" />
-      <DecorCircle className="bottom-[22%] left-[7%] border-[#7B7B7B]/80" />
+      <DecorCross className="left-[16%] top-[10%] text-[var(--brand-purple)]/70" />
+      <DecorCross className="bottom-[12%] left-[17%] text-[var(--brand-purple)]/70" />
+      <DecorSquare className="left-[35%] top-[13%] border-[var(--brand-red)]/60" />
+      <DecorSquare className="bottom-[28%] left-1/2 border-[var(--brand-red)]/60" />
+      <DecorCircle className="bottom-[22%] left-[7%] border-[var(--brand-gray)]/80" />
     </div>
   );
 }

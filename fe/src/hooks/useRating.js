@@ -8,7 +8,6 @@ export function useRatingCategories() {
 
   useEffect(() => {
     let cancelled = false;
-    setIsLoading(true);
     getRatingCategories().then((res) => {
       if (!cancelled) {
         setData(res);
@@ -34,7 +33,6 @@ export function useRatingDetail(id) {
   useEffect(() => {
     if (!id) return;
     let cancelled = false;
-    setIsLoading(true);
     getRatingDetail(id).then((res) => {
       if (!cancelled) {
         setData(res);

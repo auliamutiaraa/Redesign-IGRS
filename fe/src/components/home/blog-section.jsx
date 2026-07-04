@@ -15,7 +15,7 @@ export function BlogSection({ posts = [] }) {
       <div className="pointer-events-none absolute select-none" aria-hidden="true">
         <div
           className="absolute h-[600px] w-[600px] rounded-full opacity-50 lg:h-[932px] lg:w-[931px]"
-            style={{ background: '#FF8D87', filter: 'blur(200px)', top: '292px', left: '1225px', transform: 'translateX(-50%)' }}
+            style={{ background: 'var(--blob-pink)', filter: 'blur(200px)', top: '292px', left: '1225px', transform: 'translateX(-50%)' }}
         />
       </div>
 

@@ -7,7 +7,7 @@ export async function getDashboard() {
   if (!shouldMock()) {
     try {
       return await request('GET', '/dashboard');
-    } catch {}
+    } catch { /* fallback to mock */ }
   }
 
   const games = loadMockGames() ?? INITIAL_GAMES;

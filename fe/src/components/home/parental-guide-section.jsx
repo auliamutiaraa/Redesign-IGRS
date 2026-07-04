@@ -15,10 +15,10 @@ export function ParentalGuideSection() {
   return (
     <section id="panduan" aria-labelledby="panduan-heading" className="relative overflow-hidden bg-white py-16 lg:py-28" ref={ref}>
       <div className="pointer-events-none absolute left-0 right-0 top-0 overflow-hidden" style={{ height: '800px' }}>
-        <div className="absolute rounded-full bg-[#86D992] opacity-50" style={{ width: '800px', height: '800px', left: '-600px', top: '129px', filter: 'blur(250px)' }} />
+        <div className="absolute rounded-full bg-[var(--blob-green)] opacity-50" style={{ width: '800px', height: '800px', left: '-600px', top: '129px', filter: 'blur(250px)' }} />
       </div>
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 overflow-hidden" style={{ height: '500px' }}>
-        <div className="absolute rounded-full bg-[#91E1FF] opacity-50" style={{ width: '500px', height: '500px', right: '-300px', top: '43px', filter: 'blur(250px)' }} />
+        <div className="absolute rounded-full bg-[var(--blob-blue)] opacity-50" style={{ width: '500px', height: '500px', right: '-300px', top: '43px', filter: 'blur(250px)' }} />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
