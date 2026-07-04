@@ -2,29 +2,21 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView } from 'motion/react';
 import { ArrowRight, ChevronRight, Gamepad2, TrendingUp } from 'lucide-react';
-import { useAppContext } from '@/context/app-context';
-import { TRENDING_GAME_IDS } from '@/data/home-data';
-import { RATING_DISPLAY } from '@/lib/constants';
+import { RATING_DISPLAY } from '@/data/ratings-data';
 import { RatingBadge } from '@/components/shared/rating-badge';
 import { Button } from '@/components/ui/button';
 
 const ICON_BG = ['var(--card-foreground)', '#3D2B1F', '#0A2A20', '#2A1A0A'];
 
-export function TrendingSection() {
-  const { games } = useAppContext();
+export function TrendingSection({ featuredGame, listGames = [] }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
-
-  const trendingGames = TRENDING_GAME_IDS.map((id) => games.find((g) => g.id === id)).filter(Boolean).slice(0, 5);
-
-  const featuredGame = trendingGames[0] ?? null;
-  const listGames = trendingGames.slice(1);
 
   return (
     <section
       id="trending"
       aria-labelledby="trending-heading"
-      className="bg-[var(--muted)] py-16 lg:py-28"
+      className="bg-muted py-16 lg:py-28"
       ref={ref}
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -38,13 +30,13 @@ export function TrendingSection() {
             <span className="text-xs font-extrabold uppercase tracking-[0.0875em] text-[#80DB81] sm:text-sm">
               Trending Minggu Ini
             </span>
-            <h2 className="mt-1 text-2xl font-bold text-[var(--card-foreground)] sm:text-3xl lg:text-[40px] lg:leading-[41.6px]">Paling Banyak Dicari</h2>
+            <h2 className="mt-1 text-2xl font-bold text-card-foreground sm:text-3xl lg:text-[40px] lg:leading-[41.6px]">Paling Banyak Dicari</h2>
           </div>
 
           <Button
             asChild
             size="default"
-            className="rounded-[12px] bg-[var(--card-foreground)] px-5 py-2 text-sm font-bold text-white hover:bg-[var(--card-foreground)]/90 sm:px-6 sm:py-3 sm:text-base"
+            className="rounded-[12px] bg-card-foreground px-5 py-2 text-sm font-bold text-white hover:bg-card-foreground/90 sm:px-6 sm:py-3 sm:text-base"
           >
             <Link to="/games" className="inline-flex items-center gap-2">
               Lihat semua game
@@ -53,7 +45,7 @@ export function TrendingSection() {
           </Button>
         </motion.div>
 
-        {trendingGames.length === 0 ? (
+        {!featuredGame && listGames.length === 0 ? (
           <EmptyTrending />
         ) : (
           <div className="flex flex-col gap-6 lg:flex-row">
@@ -145,7 +137,7 @@ function RankedCard({ game, index, iconBg, isInView }) {
     >
       <Link
         to={`/games/${game.id}`}
-        className="flex items-center gap-3 rounded-[16px] border border-[rgba(191,202,186,0.3)] bg-white p-4 shadow-[0_1px_2px_0px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:gap-4 sm:p-6"
+        className="flex items-center gap-3 rounded-[16px] border border-border/30 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:gap-4 sm:p-6"
       >
         <div
           className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-[12px] sm:h-20 sm:w-20"
@@ -159,13 +151,13 @@ function RankedCard({ game, index, iconBg, isInView }) {
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="text-base font-bold text-[var(--card-foreground)] sm:text-xl sm:leading-[24px]">{game.title}</p>
-          <p className="mt-1 text-xs leading-[16px] text-[var(--muted-foreground)] sm:text-sm">
+          <p className="text-base font-bold text-card-foreground sm:text-xl sm:leading-[24px]">{game.title}</p>
+          <p className="mt-1 text-xs leading-[16px] text-muted-foreground sm:text-sm">
             {game.genre} · {game.platforms?.[0]} · {game.developer}
           </p>
         </div>
 
-        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[12px] bg-slate-100 sm:h-[60px] sm:w-[60px]">
+        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[12px] bg-muted sm:h-[60px] sm:w-[60px]">
           {coverUrl ? (
             <img src={coverUrl} alt="" className="h-full w-full object-cover" />
           ) : null}
@@ -178,8 +170,8 @@ function RankedCard({ game, index, iconBg, isInView }) {
 function EmptyTrending() {
   return (
     <div className="py-12 text-center sm:py-16">
-      <Gamepad2 className="mx-auto mb-4 h-8 w-8 text-[var(--muted-foreground)] sm:h-12 sm:w-12" />
-      <p className="text-sm text-[var(--muted-foreground)]">Belum ada data game tersedia.</p>
+      <Gamepad2 className="mx-auto mb-4 h-8 w-8 text-muted-foreground sm:h-12 sm:w-12" />
+      <p className="text-sm text-muted-foreground">Belum ada data game tersedia.</p>
     </div>
   );
 }

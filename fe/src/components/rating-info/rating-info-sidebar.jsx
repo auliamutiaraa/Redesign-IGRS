@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
-import { RATING_CATEGORIES } from '@/data/rating-data';
 
-export function RatingInfoSidebar({ activeId }) {
+export function RatingInfoSidebar({ categories, activeId }) {
   return (
     <aside className="w-full shrink-0 lg:w-[280px]">
       <div className="flex flex-col gap-6">
-        {RATING_CATEGORIES.map((cat) => {
+        {categories.map((cat) => {
           const isActive = cat.id === activeId;
           return (
             <Link

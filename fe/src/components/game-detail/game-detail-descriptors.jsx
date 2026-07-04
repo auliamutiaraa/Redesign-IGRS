@@ -1,17 +1,5 @@
 import { LayoutGrid } from 'lucide-react';
-import { CATEGORIES } from '@/lib/constants';
-
-const DESCRIPTOR_ICONS = {
-  Violence: '/images/icons/igrs kekerasan.png',
-  'Online Interactions': '/images/icons/igrs kekerasan daring.png',
-  Language: '/images/icons/igrs bahasa kasar.png',
-  Blood: '/images/icons/igrs darah.png',
-  Horror: '/images/icons/igrs horror.png',
-  Gambling: '/images/icons/igrs judi.png',
-  'Sexuality/Pornography': '/images/icons/igrs porno.png',
-  Drugs: '/images/icons/igrs rokok.png',
-  'Character Appearance': '/images/icons/igrs-logo lkp pth.svg',
-};
+import { CATEGORIES, DESCRIPTOR_ICONS } from '@/data/games-data';
 
 const DESCRIPTOR_ITEMS = CATEGORIES
   .filter((c) => DESCRIPTOR_ICONS[c.value])

@@ -1,95 +1,36 @@
 import { createContext, useContext, useCallback, useMemo, useState } from "react";
-import { useLocalStorage } from "@/hooks/useLocalStorage";
-import { INITIAL_GAMES } from "@/data/initial-games";
-import { generateId, nowISO } from "@/lib/utils";
-
-const ADMIN_USER = "admin";
-const ADMIN_PASS = "admin123";
-
-const SEED_VERSION = 3;
-try {
-  const saved = localStorage.getItem("igrs_seed_version");
-  if (Number(saved) !== SEED_VERSION) {
-    localStorage.removeItem("igrs_games");
-    localStorage.removeItem("igrs_seed_version");
-    localStorage.setItem("igrs_seed_version", String(SEED_VERSION));
-  }
-} catch {}
+import { isLoggedIn as checkLoggedIn, login as serviceLogin, logout as serviceLogout } from "@/lib/api/auth";
 
 const AppContext = createContext();
 
 export function AppContextProvider({ children }) {
-  const [games, setGames] = useLocalStorage("igrs_games", INITIAL_GAMES);
-  const [isLoggedIn, setIsLoggedIn] = useLocalStorage("igrs_auth", false);
-  const [lastChange, setLastChange] = useState(Date.now());
+  const [loggedIn, setLoggedIn] = useState(checkLoggedIn);
 
   const login = useCallback(
-    (username, password) => {
-      if (username === ADMIN_USER && password === ADMIN_PASS) {
-        setIsLoggedIn(true);
+    async (username, password) => {
+      try {
+        await serviceLogin(username, password);
+        setLoggedIn(true);
         return true;
+      } catch {
+        return false;
       }
-      return false;
     },
-    [setIsLoggedIn]
+    []
   );
 
-  const logout = useCallback(() => {
-    setIsLoggedIn(false);
-  }, [setIsLoggedIn]);
-
-  const addGame = useCallback(
-    (gameData) => {
-      const newGame = {
-        ...gameData,
-        id: generateId(),
-        createdAt: nowISO(),
-      };
-      setGames((prev) => [newGame, ...prev]);
-      setLastChange(Date.now());
-    },
-    [setGames]
-  );
-
-  const updateGame = useCallback(
-    (id, updated) => {
-      setGames((prev) => prev.map((g) => (g.id === id ? { ...g, ...updated } : g)));
-      setLastChange(Date.now());
-    },
-    [setGames]
-  );
-
-  const deleteGame = useCallback(
-    (id) => {
-      setGames((prev) => prev.filter((g) => g.id !== id));
-      setLastChange(Date.now());
-    },
-    [setGames]
-  );
-
-  const toggleStatus = useCallback(
-    (id) => {
-      setGames((prev) =>
-        prev.map((g) => (g.id === id ? { ...g, status: g.status === "published" ? "draft" : "published" } : g))
-      );
-      setLastChange(Date.now());
-    },
-    [setGames]
-  );
+  const logout = useCallback(async () => {
+    await serviceLogout();
+    setLoggedIn(false);
+  }, []);
 
   const value = useMemo(
     () => ({
-      games,
-      isLoggedIn,
-      lastChange,
+      isLoggedIn: loggedIn,
       login,
       logout,
-      addGame,
-      updateGame,
-      deleteGame,
-      toggleStatus,
     }),
-    [games, isLoggedIn, lastChange, login, logout, addGame, updateGame, deleteGame, toggleStatus]
+    [loggedIn, login, logout]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

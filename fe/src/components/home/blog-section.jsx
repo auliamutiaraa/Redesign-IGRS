@@ -2,18 +2,11 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { BLOG_POSTS } from '@/data/home-data';
 import { BlogCard } from '@/components/shared/blog-card';
 import { Button } from '@/components/ui/button';
+import { DEVELOPER_TAGS } from '@/data/home-data';
 
-const DEVELOPER_TAGS = [
-  'Proses online, tanpa tatap muka',
-  'Sertifikat digital resmi',
-  'Diakui Google Play & App Store',
-  'Dukungan tim IGRS',
-];
-
-export function BlogSection() {
+export function BlogSection({ posts = [] }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
@@ -22,7 +15,7 @@ export function BlogSection() {
       <div className="pointer-events-none absolute select-none" aria-hidden="true">
         <div
           className="absolute h-[600px] w-[600px] rounded-full opacity-50 lg:h-[932px] lg:w-[931px]"
-          style={{ background: '#FF8D87', filter: 'blur(200px)', top: '292px', left: '1225px', transform: 'translateX(-50%)' }}
+            style={{ background: '#FF8D87', filter: 'blur(200px)', top: '292px', left: '1225px', transform: 'translateX(-50%)' }}
         />
       </div>
 
@@ -54,7 +47,7 @@ export function BlogSection() {
         </motion.div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {BLOG_POSTS.map((post, i) => (
+          {posts.map((post, i) => (
             <motion.div
               key={post.id}
               initial={{ opacity: 0, y: 24 }}
@@ -111,7 +104,7 @@ export function BlogSection() {
             <div className="flex shrink-0 flex-col items-center justify-center gap-4 border-t border-white/20 px-6 py-10 sm:px-8 sm:py-12 lg:border-t-0 lg:border-l lg:px-10 lg:py-14 lg:w-[340px]">
               <Button
                 asChild
-                className="w-full rounded-xl bg-primary px-6 py-6 text-lg font-bold text-primary-foreground hover:brightness-90"
+                className="w-full rounded-xl bg-primary px-8 py-5 text-base font-bold text-primary-foreground hover:brightness-90"
               >
                 <Link to="/login" className="flex items-center justify-center gap-2">
                   <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
@@ -122,9 +115,7 @@ export function BlogSection() {
               </Button>
               <Button
                 asChild
-                variant="outline"
-                size="lg"
-                className="w-full rounded-xl border border-muted-foreground/10 bg-muted-foreground/5 px-6 py-6 text-lg font-bold text-muted-foreground/80"
+                className="w-full rounded-xl border border-muted-foreground/20 bg-muted-foreground/5 px-8 py-5 text-base font-bold text-muted-foreground hover:bg-muted-foreground/10"
               >
                 <Link to="/rating" className="flex items-center justify-center gap-2">
                   <svg width="16" height="20" viewBox="0 0 16 20" fill="none">

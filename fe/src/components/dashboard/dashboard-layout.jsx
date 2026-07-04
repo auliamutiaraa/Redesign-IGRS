@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import { useAppContext } from "@/context/app-context";
+import { useGames, createGame as createGameApi, updateGame as updateGameApi, deleteGame as deleteGameApi, toggleGameStatus as toggleGameStatusApi } from "@/hooks/useGames";
 import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 import { LogOut, Clock, Search } from "lucide-react";
 import { pluralize, countByStatus } from "@/lib/utils";
@@ -18,9 +19,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { AppSidebar } from "@/components/app-sidebar";
-import { OverviewPage } from "@/components/overview-content";
-import { GamesManagement, GameFormModal, DeleteConfirm } from "@/components/game-management";
+import { AppSidebar } from "@/components/dashboard/app-sidebar";
+import { OverviewPage } from "@/components/dashboard/overview-content";
+import { GamesManagement, GameFormModal, DeleteConfirm } from "@/components/dashboard/game-management";
 import { Toaster, toast } from "sonner";
 
 function Breadcrumb({ pathname }) {
@@ -45,7 +46,7 @@ function Breadcrumb({ pathname }) {
   );
 }
 
-function StatusIndicator({ games }) {
+function StatusIndicator() {
   const [currentTime, setCurrentTime] = useState(new Date());
 
   useEffect(() => {
@@ -152,7 +153,9 @@ function QuickSearch({ games }) {
 
 export function DashboardLayout() {
   const location = useLocation();
-  const { games, logout, addGame, updateGame, deleteGame, toggleStatus } = useAppContext();
+  const { isLoggedIn, logout } = useAppContext();
+  const { data: gamesData } = useGames({});
+  const games = gamesData?.data ?? [];
   const navigate = useNavigate();
   const mainRef = useRef(null);
 
@@ -177,31 +180,31 @@ export function DashboardLayout() {
   const [logoutConfirm, setLogoutConfirm] = useState(false);
 
   const handleAdd = useCallback(
-    (data) => {
-      addGame(data);
+    async (data) => {
+      await createGameApi(data);
       setFormOpen(false);
       toast.success("Game added successfully");
     },
-    [addGame]
+    [createGameApi]
   );
 
   const handleEdit = useCallback(
-    (data) => {
-      updateGame(editingGame.id, data);
+    async (data) => {
+      await updateGameApi(editingGame.id, data);
       setEditingGame(null);
       setFormOpen(false);
       toast.success("Game updated successfully");
     },
-    [editingGame, updateGame]
+    [editingGame, updateGameApi]
   );
 
-  const handleDelete = useCallback(() => {
+  const handleDelete = useCallback(async () => {
     if (deleteTarget) {
-      deleteGame(deleteTarget.id);
-      setDeleteTarget(null);
+      await deleteGameApi(deleteTarget.id);
       toast.warning(`"${deleteTarget.title}" deleted`);
+      setDeleteTarget(null);
     }
-  }, [deleteTarget, deleteGame]);
+  }, [deleteTarget, deleteGameApi]);
 
   const openEdit = useCallback(
     (id) => {
@@ -215,15 +218,15 @@ export function DashboardLayout() {
   );
 
   const handleToggleStatus = useCallback(
-    (id) => {
-      toggleStatus(id);
+    async (id) => {
+      await toggleGameStatusApi(id);
       const game = games.find((g) => g.id === id);
       if (game) {
         const action = game.status === "published" ? "unpublished (→ draft)" : "published";
         toast.info(`"${game.title}" ${action}`);
       }
     },
-    [games, toggleStatus]
+    [games, toggleGameStatusApi]
   );
 
   const openAddNew = useCallback(() => {
@@ -273,7 +276,7 @@ export function DashboardLayout() {
             <QuickSearch games={games} />
 
             <div className="flex items-center gap-3 shrink-0">
-              <StatusIndicator games={games} />
+              <StatusIndicator />
             </div>
           </header>
 

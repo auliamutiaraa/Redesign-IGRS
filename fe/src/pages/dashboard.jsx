@@ -1,5 +1,5 @@
 import { useAppContext } from "@/context/app-context";
-import { DashboardLayout } from "@/components/dashboard-layout";
+import { DashboardLayout } from "@/components/dashboard/dashboard-layout";
 import { useNavigate } from "react-router-dom";
 
 export default function Dashboard() {

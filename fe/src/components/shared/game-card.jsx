@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ChevronRight, Gamepad2, TrendingUp } from 'lucide-react';
-import { RATING_DISPLAY } from '@/lib/constants';
+import { RATING_DISPLAY } from '@/data/ratings-data';
+import { PLATFORM_CHIP_MAP } from '@/data/games-data';
 import { Badge } from '@/components/ui/badge';
 import { RatingBadge } from '@/components/shared/rating-badge';
 
@@ -65,15 +66,6 @@ export function FeaturedGameCard({ game }) {
     </Link>
   );
 }
-
-const PLATFORM_CHIP_MAP = {
-  PC: 'PC',
-  PlayStation: 'Console',
-  Xbox: 'Console',
-  'Nintendo Switch': 'Console',
-  Android: 'Android',
-  iOS: 'iOS',
-};
 
 function getPlatformChips(platforms) {
   const mapped = (platforms || []).map((p) => PLATFORM_CHIP_MAP[p] || p);

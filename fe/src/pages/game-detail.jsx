@@ -2,18 +2,18 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
-import { useAppContext } from '@/context/app-context';
-import { GameDetailHero } from '@/features/game-detail/game-detail-hero';
-import { GameDetailReview } from '@/features/game-detail/game-detail-review';
-import { GameDetailAgeWarning } from '@/features/game-detail/game-detail-age-warning';
-import { GameDetailInfo } from '@/features/game-detail/game-detail-info';
-import { GameDetailDescriptors } from '@/features/game-detail/game-detail-descriptors';
-import { GameDetailGallery } from '@/features/game-detail/game-detail-gallery';
+import { useGame } from '@/hooks/useGames';
+import { GameDetailHero } from '@/components/game-detail/game-detail-hero';
+import { GameDetailReview } from '@/components/game-detail/game-detail-review';
+import { GameDetailAgeWarning } from '@/components/game-detail/game-detail-age-warning';
+import { GameDetailInfo } from '@/components/game-detail/game-detail-info';
+import { GameDetailDescriptors } from '@/components/game-detail/game-detail-descriptors';
+import { GameDetailGallery } from '@/components/game-detail/game-detail-gallery';
 
 export default function GameDetail() {
   const { id } = useParams();
-  const { games } = useAppContext();
-  const game = games.find((g) => g.id === id);
+  const { data: gameData } = useGame(id);
+  const game = gameData?.data ?? null;
 
   if (!game) {
     return (

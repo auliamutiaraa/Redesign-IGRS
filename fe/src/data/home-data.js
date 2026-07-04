@@ -5,39 +5,6 @@
 // response dari API endpoint yang sesuai.
 // ─────────────────────────────────────────────────
 
-/** Manfaat / Benefit IGRS — Section Tentang IGRS */
-export const IGRS_BENEFITS = [
-  {
-    id: 'benefit-1',
-    icon: 'shield',
-    title: 'Perlindungan Anak',
-    description:
-      'Membantu orang tua memilihkan game yang sesuai dengan usia dan kematangan emosional anak mereka.',
-  },
-  {
-    id: 'benefit-2',
-    icon: 'info',
-    title: 'Informasi Transparan',
-    description:
-      'Menyediakan informasi lengkap mengenai konten game sehingga pengguna dapat membuat keputusan yang tepat.',
-  },
-  {
-    id: 'benefit-3',
-    icon: 'star',
-    title: 'Standar Nasional',
-    description:
-      'Mengadopsi standar rating nasional yang konsisten dan dapat dipercaya oleh seluruh ekosistem industri game Indonesia.',
-  },
-];
-
-/** Statistik IGRS — Section Tentang IGRS */
-export const IGRS_STATS = [
-  { id: 'stat-1', value: '500+', label: 'Game Terdaftar' },
-  { id: 'stat-2', value: '5', label: 'Kategori Rating' },
-  { id: 'stat-3', value: '9', label: 'Deskriptor Konten' },
-  { id: 'stat-4', value: '2024', label: 'Tahun Berdiri' },
-];
-
 /** Artikel Blog & Pengumuman */
 export const BLOG_POSTS = [
   {
@@ -152,16 +119,6 @@ export const CONTENT_CATEGORIES = [
   },
 ];
 
-/** IDs game yang muncul di hero cover collage */
-export const HERO_COVER_GAME_IDS = [
-  'a1b2c3d4-e5f6-7890-abcd-ef1234567890', // Resident Evil 4
-  'b2c3d4e5-f6a7-8901-bcde-f12345678901', // Mobile Legends
-  'c3d4e5f6-a7b8-9012-cdef-123456789012', // Valorant
-  'd4e5f6a7-b8c9-0123-defa-234567890123', // Super Mario Odyssey
-  'e5f6a7b8-c9d0-1234-efab-345678901234', // The Witcher 3
-  'f6a7b8c9-d0e1-2345-fabc-456789012345', // Minecraft
-];
-
 /** IDs game yang muncul di Trending Section */
 export const TRENDING_GAME_IDS = [
   'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
@@ -178,6 +135,73 @@ export const NAV_LINKS = [
   { label: 'Informasi Rating', path: '/rating' },
   { label: 'Konsultasi Adiksi', path: '/troubleshoot' },
 ];
+
+/** Pencarian cepat di Hero Section */
+export const QUICK_SEARCHES = ['Minecraft', 'Mobile Legends', 'Counter Strike', 'PUBG Mobile'];
+
+/** About Section — 3 value propositions */
+export const ABOUT_ITEMS = [
+  {
+    id: '01',
+    title: 'Untuk orang tua',
+    description: 'Pilih game yang sesuai usia dan nilai anak Anda dengan mudah.',
+  },
+  {
+    id: '02',
+    title: 'Untuk gamer',
+    description: 'Ketahui konten game sebelum membeli atau mengunduh.',
+  },
+  {
+    id: '03',
+    title: 'Untuk publisher',
+    description: 'Daftarkan dan klasifikasikan game Anda sesuai Permenkominfo No. 2/2024.',
+  },
+];
+
+/** Fallback counts untuk statistik rating (saat mock/tidak ada data) */
+export const REFERENCE_COUNTS = {
+  SU: 3794,
+  '7+': 17,
+  '13+': 2591,
+  '15+': 298,
+  '18+': 1486,
+};
+
+/** Blog Card — Category & Author display styles */
+export const CATEGORY_STYLES = {
+  Panduan: { bg: '#E8EAF6', text: '#1A365D' },
+  Rekomendasi: { bg: '#E6F7EF', text: 'var(--accent)' },
+  Edukasi: { bg: '#F3E5F5', text: '#4A148C' },
+  Pengumuman: { bg: '#E6F7EF', text: 'var(--accent)' },
+};
+
+export const AUTHOR_BADGE_COLORS = {
+  'Tim IGRS': 'var(--accent)',
+  'Redaksi IGRS': 'var(--accent)',
+  'Panel IGRS': '#4A148C',
+};
+
+/** Developer CTA — benefit tags */
+export const DEVELOPER_TAGS = [
+  'Proses online, tanpa tatap muka',
+  'Sertifikat digital resmi',
+  'Diakui Google Play & App Store',
+  'Dukungan tim IGRS',
+];
+
+/** Content Category Card — visual theme mapping (keyed by overlay name) */
+export const CARD_STYLE = {
+  PSIKOLOGIS: { bg: '#2A1A0A', text: '#FFFFFF', desc: 'rgba(255,255,255,0.6)', overlay: 'rgba(239,68,68,0.2)', overlayText: '#F87171' },
+  SOSIAL: { bg: '#0A1A2A', text: '#FFFFFF', desc: 'rgba(255,255,255,0.6)', overlay: 'rgba(59,130,246,0.2)', overlayText: '#60A5FA' },
+  VISUAL: { bg: 'var(--background)', text: 'var(--card-foreground)', desc: 'var(--muted-foreground)', overlay: 'rgba(234,179,8,0.2)', overlayText: '#CA8A04', border: true },
+  VERBAL: { bg: 'var(--background)', text: 'var(--card-foreground)', desc: 'var(--muted-foreground)', overlay: 'rgba(234,179,8,0.2)', overlayText: '#CA8A04', border: true },
+  DEWASA: { bg: '#1A0A0A', text: '#FFFFFF', desc: 'rgba(255,255,255,0.6)', overlay: 'rgba(239,68,68,0.2)', overlayText: '#F87171' },
+  PERILAKU: { bg: '#0A1A0A', text: '#FFFFFF', desc: 'rgba(255,255,255,0.6)', overlay: 'rgba(7,110,35,0.2)', overlayText: 'var(--accent)' },
+  SUBSTANSI: { bg: '#1A1A0A', text: '#FFFFFF', desc: 'rgba(255,255,255,0.6)', overlay: 'rgba(249,115,22,0.2)', overlayText: '#FB923C' },
+  FINANSIAL: { bg: '#0A0A1A', text: '#FFFFFF', desc: 'rgba(255,255,255,0.6)', overlay: 'rgba(59,130,246,0.2)', overlayText: '#60A5FA' },
+  FISIK: { bg: 'var(--background)', text: 'var(--card-foreground)', desc: 'var(--muted-foreground)', overlay: '#F3F3F6', overlayText: 'var(--muted-foreground)', border: true },
+  FANTASI: { bg: 'var(--background)', text: 'var(--card-foreground)', desc: 'var(--muted-foreground)', overlay: '#F3F3F6', overlayText: 'var(--muted-foreground)', border: true },
+};
 
 /** Footer links */
 export const FOOTER_LINKS = {

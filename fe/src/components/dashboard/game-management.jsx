@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { RATING_OPTIONS, PLATFORM_LIST, CATEGORIES, STATUS_OPTIONS, RATING_DISPLAY } from "@/lib/constants";
+import { RATING_OPTIONS, RATING_DISPLAY } from "@/data/ratings-data";
+import { PLATFORM_LIST, CATEGORIES, STATUS_OPTIONS, EMPTY_FORM, SORT_OPTIONS } from "@/data/games-data";
 import { RatingBadge } from "@/components/shared/rating-badge";
 import { CoverImage } from "@/components/shared/cover-image";
 import { PlatformTags } from "@/components/shared/platform-tags";
@@ -37,26 +38,6 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
-
-const EMPTY_FORM = {
-  title: "",
-  developer: "",
-  publisher: "",
-  platforms: [],
-  releaseDate: "",
-  rating: "",
-  categories: [],
-  description: "",
-  coverUrl: "",
-  status: "draft",
-};
-
-const SORT_OPTIONS = [
-  { label: "Newest", value: "newest" },
-  { label: "Oldest", value: "oldest" },
-  { label: "Title A-Z", value: "title-asc" },
-  { label: "Title Z-A", value: "title-desc" },
-];
 
 function FilterBar({ search, onSearchChange, filters, onFilterChange, gameCount, filteredCount, onClearAll }) {
   const hasActiveFilters = filters.rating || filters.platform || filters.status || search.trim();

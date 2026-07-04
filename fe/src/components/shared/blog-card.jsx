@@ -1,19 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Clock, ArrowRight } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
-
-const CATEGORY_STYLES = {
-  Panduan: { bg: '#E8EAF6', text: '#1A365D' },
-  Rekomendasi: { bg: '#E6F7EF', text: 'var(--accent)' },
-  Edukasi: { bg: '#F3E5F5', text: '#4A148C' },
-  Pengumuman: { bg: '#E6F7EF', text: 'var(--accent)' },
-};
-
-const AUTHOR_BADGE_COLORS = {
-  'Tim IGRS': 'var(--accent)',
-  'Redaksi IGRS': 'var(--accent)',
-  'Panel IGRS': '#4A148C',
-};
+import { CATEGORY_STYLES, AUTHOR_BADGE_COLORS } from '@/data/home-data';
 
 function getInitials(name) {
   return name
@@ -35,10 +23,9 @@ export function BlogCard({ post, thumbnailSrc }) {
       className="group block h-full"
     >
       <article
-        className="flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-        style={{ borderColor: 'rgba(191, 202, 186, 0.3)' }}
+        className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/30 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
       >
-        <div className="relative shrink-0 overflow-hidden bg-[#EEEEF0] aspect-16/10 sm:aspect-video">
+        <div className="relative shrink-0 overflow-hidden bg-muted aspect-16/10 sm:aspect-video">
           {thumbnailSrc ? (
             <img
               src={thumbnailSrc}
@@ -47,7 +34,7 @@ export function BlogCard({ post, thumbnailSrc }) {
               loading="lazy"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-[#144f57] to-[#00bfa5]/50">
+            <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-primary to-accent/50">
               <span className="text-4xl font-bold text-white/30">{post.category[0]}</span>
             </div>
           )}
@@ -93,11 +80,11 @@ export function BlogCard({ post, thumbnailSrc }) {
                 </span>
               </div>
               <span
-                className="flex items-center gap-1 text-sm font-normal transition-all duration-200 group-hover:gap-1.5 sm:text-[15px]"
-                style={{ color: 'var(--accent)', lineHeight: '20px' }}
+                className="flex items-center gap-1 text-sm font-normal text-accent transition-all duration-200 group-hover:gap-1.5 sm:text-[15px]"
+                style={{ lineHeight: '20px' }}
               >
                 Baca selengkapnya
-                <ArrowRight className="h-2.5 w-2.5" style={{ color: 'var(--accent)' }} />
+                <ArrowRight className="h-2.5 w-2.5 text-accent" />
               </span>
             </div>
           </div>

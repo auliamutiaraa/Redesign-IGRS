@@ -1,5 +1,3 @@
-import { RATING_CATEGORIES, RATING_CONTENT, getRatingBadgeSrc } from '@/data/rating-data';
-
 function PillBadge({ text }) {
   return (
     <div className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-[6px]">
@@ -26,10 +24,7 @@ function ItemList({ items, className }) {
   );
 }
 
-export function RatingInfoHero({ categoryId }) {
-  const content = RATING_CONTENT[categoryId];
-  const badgeSrc = getRatingBadgeSrc(categoryId);
-
+export function RatingInfoHero({ content, badgeSrc }) {
   if (!content) {
     return (
       <div className="flex items-center justify-center rounded-2xl bg-card p-10 shadow-[0_10px_64px_rgba(0,0,0,0.15)]">

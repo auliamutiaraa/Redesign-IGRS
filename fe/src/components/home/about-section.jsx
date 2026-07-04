@@ -1,42 +1,18 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'motion/react';
-import { useAppContext } from '@/context/app-context';
+import { useGames } from '@/hooks/useGames';
 import { StatisticCard } from '@/components/shared/statistic-card';
-import { RATING_DISPLAY, getRatingBadgePath } from '@/lib/constants';
-
-const ABOUT_ITEMS = [
-  {
-    id: '01',
-    title: 'Untuk orang tua',
-    description: 'Pilih game yang sesuai usia dan nilai anak Anda dengan mudah.',
-  },
-  {
-    id: '02',
-    title: 'Untuk gamer',
-    description: 'Ketahui konten game sebelum membeli atau mengunduh.',
-  },
-  {
-    id: '03',
-    title: 'Untuk publisher',
-    description: 'Daftarkan dan klasifikasikan game Anda sesuai Permenkominfo No. 2/2024.',
-  },
-];
+import { RATING_DISPLAY, getRatingBadgePath } from '@/data/ratings-data';
+import { ABOUT_ITEMS, REFERENCE_COUNTS } from '@/data/home-data';
 
 export function AboutSection() {
-  const { games } = useAppContext();
+  const { data: gamesData } = useGames({});
+  const games = gamesData?.data ?? [];
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-60px' });
 
   const countByRating = (ratingKey) => {
-    const referenceCounts = {
-      SU: 3794,
-      '7+': 17,
-      '13+': 2591,
-      '15+': 298,
-      '18+': 1486,
-    };
-
-    return referenceCounts[ratingKey] ?? games.filter((g) => g.rating === ratingKey).length;
+    return REFERENCE_COUNTS[ratingKey] ?? games.filter((g) => g.rating === ratingKey).length;
   };
 
   const ratingStats = RATING_DISPLAY.map((r, i) => ({

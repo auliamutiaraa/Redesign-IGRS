@@ -2,10 +2,10 @@ import { useRef, useState, useMemo, useCallback, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion, useInView } from 'motion/react';
 import { ArrowLeft, Search } from 'lucide-react';
-import { useAppContext } from '@/context/app-context';
-import { GameSidebar } from '@/features/games/game-sidebar';
-import { PLATFORM_FILTER_MAP } from '@/lib/constants';
-import { GameGrid } from '@/features/games/game-grid';
+import { useGames } from '@/hooks/useGames';
+import { GameSidebar } from '@/components/games/game-sidebar';
+import { PLATFORM_FILTER_MAP } from '@/data/games-data';
+import { GameGrid } from '@/components/games/game-grid';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 
@@ -20,7 +20,8 @@ function matchPlatform(gamePlatforms, selectedPlatforms) {
 }
 
 export default function Games() {
-  const { games } = useAppContext();
+  const { data: gamesData } = useGames({});
+  const allGames = gamesData?.data ?? [];
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-60px' });
   const [searchParams, setSearchParams] = useSearchParams();
@@ -61,14 +62,14 @@ export default function Games() {
   }, [searchInput, setSearchParams]);
 
   const filteredGames = useMemo(() => {
-    const published = games.filter((g) => g.status === 'published');
+    const published = allGames.filter((g) => g.status === 'published');
     return published.filter((g) => {
       if (selectedRating && g.rating !== selectedRating) return false;
       if (!matchPlatform(g.platforms, appliedPlatforms)) return false;
       if (urlQuery && !g.title.toLowerCase().includes(urlQuery.toLowerCase())) return false;
       return true;
     });
-  }, [games, selectedRating, appliedPlatforms, urlQuery]);
+  }, [allGames, selectedRating, appliedPlatforms, urlQuery]);
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden bg-white">

@@ -1,4 +1,4 @@
-import { RATING_DISPLAY } from "@/lib/constants";
+import { RATING_DISPLAY } from "@/data/ratings-data";
 import { cn } from "@/lib/utils";
 
 const RATING_STYLES = {

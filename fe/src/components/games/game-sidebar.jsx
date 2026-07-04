@@ -4,7 +4,8 @@ import { motion, useInView } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
-import { RATING_FILTERS, PLATFORM_FILTERS, PLATFORM_FILTER_MAP } from '@/lib/constants';
+import { RATING_FILTERS } from '@/data/ratings-data';
+import { PLATFORM_FILTERS } from '@/data/games-data';
 
 export function GameSidebar({ selectedRating, onRatingChange, selectedPlatforms, onTogglePlatform, onApplyFilter, onReset }) {
   const ref = useRef(null);

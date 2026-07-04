@@ -1,17 +1,5 @@
 import { Link } from 'react-router-dom';
-
-const CARD_STYLE = {
-  PSIKOLOGIS: { bg: '#2A1A0A', text: '#FFFFFF', desc: 'rgba(255,255,255,0.6)', overlay: 'rgba(239,68,68,0.2)', overlayText: '#F87171' },
-  SOSIAL: { bg: '#0A1A2A', text: '#FFFFFF', desc: 'rgba(255,255,255,0.6)', overlay: 'rgba(59,130,246,0.2)', overlayText: '#60A5FA' },
-  VISUAL: { bg: 'var(--background)', text: 'var(--card-foreground)', desc: 'var(--muted-foreground)', overlay: 'rgba(234,179,8,0.2)', overlayText: '#CA8A04', border: true },
-  VERBAL: { bg: 'var(--background)', text: 'var(--card-foreground)', desc: 'var(--muted-foreground)', overlay: 'rgba(234,179,8,0.2)', overlayText: '#CA8A04', border: true },
-  DEWASA: { bg: '#1A0A0A', text: '#FFFFFF', desc: 'rgba(255,255,255,0.6)', overlay: 'rgba(239,68,68,0.2)', overlayText: '#F87171' },
-  PERILAKU: { bg: '#0A1A0A', text: '#FFFFFF', desc: 'rgba(255,255,255,0.6)', overlay: 'rgba(7,110,35,0.2)', overlayText: 'var(--accent)' },
-  SUBSTANSI: { bg: '#1A1A0A', text: '#FFFFFF', desc: 'rgba(255,255,255,0.6)', overlay: 'rgba(249,115,22,0.2)', overlayText: '#FB923C' },
-  FINANSIAL: { bg: '#0A0A1A', text: '#FFFFFF', desc: 'rgba(255,255,255,0.6)', overlay: 'rgba(59,130,246,0.2)', overlayText: '#60A5FA' },
-  FISIK: { bg: 'var(--background)', text: 'var(--card-foreground)', desc: 'var(--muted-foreground)', overlay: '#F3F3F6', overlayText: 'var(--muted-foreground)', border: true },
-  FANTASI: { bg: 'var(--background)', text: 'var(--card-foreground)', desc: 'var(--muted-foreground)', overlay: '#F3F3F6', overlayText: 'var(--muted-foreground)', border: true },
-};
+import { CARD_STYLE } from '@/data/home-data';
 
 export function ContentCategoryCard({ category, className = '' }) {
   const style = CARD_STYLE[category.overlay] || CARD_STYLE.PSIKOLOGIS;
@@ -23,7 +11,7 @@ export function ContentCategoryCard({ category, className = '' }) {
       className={`group relative flex flex-col justify-end overflow-hidden rounded-[32px] p-8 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${className}`}
       style={{
         backgroundColor: style.bg,
-        border: style.border ? '1px solid rgba(191,202,186,0.3)' : 'none',
+        border: style.border ? '1px solid color-mix(in srgb, var(--border) 30%, transparent)' : 'none',
       }}
     >
       {category.icon && (

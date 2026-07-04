@@ -1,10 +1,5 @@
 import { Gamepad2 } from 'lucide-react';
-
-const TAG_STYLES = [
-  { bg: '#FFDAC6', text: '#93000A', border: 'rgba(186,26,26,0.1)' },
-  { bg: '#B5ECC6', text: '#3A6D4E', border: 'rgba(53,104,74,0.1)' },
-  { bg: '#DCE5E0', text: '#404945', border: 'rgba(87,96,93,0.1)' },
-];
+import { TAG_STYLES } from '@/data/ratings-data';
 
 export function GameDetailHero({ game }) {
   const coverUrl = game.coverUrl;

@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { useAppContext } from "@/context/app-context";
+import { useGames } from "@/hooks/useGames";
 import { RatingBadge } from "@/components/shared/rating-badge";
 import { CoverImage } from "@/components/shared/cover-image";
 import {
@@ -23,7 +23,8 @@ import { sortByDate } from "@/lib/utils";
 export function AppSidebar({ isDark, toggleDark, onLogout }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { games } = useAppContext();
+  const { data: gamesData } = useGames({});
+  const games = gamesData?.data ?? [];
 
   const recentGames = sortByDate(games).slice(0, 3);
 

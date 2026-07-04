@@ -1,38 +1,4 @@
-const AGE_ROWS = [
-  {
-    label: '3+',
-    bg: '#FFDAD6',
-    text: '#93000A',
-    description: 'Di bawah 13 tahun - Tidak direkomendasikan.',
-    descWeight: 500,
-    descColor: '#1A1C1E',
-    badge: 'TIDAK SESUAI',
-    badgeBg: '#BA1A1A',
-    badgeText: '#fff',
-  },
-  {
-    label: '7+',
-    bg: '#B5ECC6',
-    text: '#3A6D4E',
-    description: '7-14 tahun - Butuh pendampingan orang tua.',
-    descWeight: 500,
-    descColor: '#1A1C1E',
-    badge: 'PERLU PANTAUAN',
-    badgeBg: '#B8EFC9',
-    badgeText: '#1C5034',
-  },
-  {
-    label: '15+',
-    bg: '#23908B',
-    text: '#fff',
-    description: '15 tahun ke atas - Sesuai rating IGRS.',
-    descWeight: 700,
-    descColor: '#23908B',
-    badge: 'SESUAI USIA',
-    badgeBg: '#23908B',
-    badgeText: '#fff',
-  },
-];
+import { AGE_ROWS } from '@/data/ratings-data';
 
 export function GameDetailAgeWarning() {
   return (

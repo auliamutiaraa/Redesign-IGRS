@@ -29,11 +29,11 @@ export function ParentalGuideSection() {
             transition={{ duration: 0.5 }}
             className="flex w-full flex-col items-center gap-3 sm:gap-4 px-4 xl:px-16"
           >
-            <span className="text-sm font-bold uppercase tracking-[0.07em] text-[var(--primary)] sm:text-base xl:text-lg xl:leading-[20px]">
+            <span className="text-sm font-bold uppercase tracking-[0.07em] text-primary sm:text-base xl:text-lg xl:leading-[20px]">
               Panduan Orang Tua
             </span>
-            <h2 className="text-3xl font-extrabold text-[var(--card-foreground)] sm:text-4xl xl:text-[57px] xl:leading-[57px]">Kategori Konten</h2>
-            <p className="max-w-2xl text-center text-base leading-[24px] text-[var(--muted-foreground)] sm:text-lg xl:text-xl">
+            <h2 className="text-3xl font-extrabold text-card-foreground sm:text-4xl xl:text-[57px] xl:leading-[57px]">Kategori Konten</h2>
+            <p className="max-w-2xl text-center text-base leading-[24px] text-muted-foreground sm:text-lg xl:text-xl">
               Pahami kategori konten yang perlu diwaspadai dalam sebuah gim untuk melindungi anak Anda.
             </p>
           </motion.div>
@@ -80,8 +80,8 @@ export function ParentalGuideSection() {
             transition={{ duration: 0.4, delay: 0.6 }}
             className="flex w-full items-start justify-start px-4 xl:items-center xl:px-0"
           >
-            <div className="inline-flex items-center gap-3 rounded-[12px] bg-[var(--card-foreground)] px-5 py-2.5 shadow-[0_4px_6px_-4px_rgba(0,0,0,0.1),0_10px_15px_-3px_rgba(0,0,0,0.1)] sm:px-6 sm:py-3">
-              <ScrollText className="h-5 w-5 text-[var(--accent)] sm:h-[21px] sm:w-[22px]" />
+            <div className="inline-flex items-center gap-3 rounded-[12px] bg-card-foreground px-5 py-2.5 shadow-[0_4px_6px_-4px_rgba(0,0,0,0.1),0_10px_15px_-3px_rgba(0,0,0,0.1)] sm:px-6 sm:py-3">
+              <ScrollText className="h-5 w-5 text-accent sm:h-[21px] sm:w-[22px]" />
               <span className="text-sm font-bold text-white sm:text-[15px] sm:leading-[20px]">
                 Permenkominfo No. 2 Tahun 2024
               </span>

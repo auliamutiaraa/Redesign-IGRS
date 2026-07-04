@@ -3,7 +3,8 @@ import { RatingBadge } from "@/components/shared/rating-badge";
 import { CoverImage } from "@/components/shared/cover-image";
 import { PlatformTags } from "@/components/shared/platform-tags";
 import { EmptyState } from "@/components/shared/empty-state";
-import { RATING_DISPLAY, PLATFORM_LIST } from "@/lib/constants";
+import { RATING_DISPLAY } from "@/data/ratings-data";
+import { PLATFORM_LIST } from "@/data/games-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import {

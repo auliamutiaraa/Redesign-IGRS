@@ -5,8 +5,7 @@ import { CategoryChip } from '@/components/ui/category-chip';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-
-const QUICK_SEARCHES = ['Minecraft', 'Mobile Legends', 'Counter Strike', 'PUBG Mobile'];
+import { QUICK_SEARCHES } from '@/data/home-data';
 
 export function HeroSection() {
   const navigate = useNavigate();
@@ -92,7 +91,7 @@ function HeroArtwork() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 z-10 h-30 bg-[linear-gradient(3.08deg,#FFFFFF_29.79%,rgba(255,255,255,0)_97.88%)] sm:h-40 lg:h-47.5"
+        className="absolute inset-x-0 bottom-0 z-10 h-30 bg-gradient-to-t from-white to-transparent sm:h-40 lg:h-47.5"
       />
     </>
   );
@@ -103,7 +102,7 @@ function HeroSearchForm({ searchQuery, onSearchQueryChange, onSubmit }) {
     <form
       onSubmit={onSubmit}
       role="search"
-      className="flex w-full max-w-150 items-center gap-2 rounded-full bg-white p-2 shadow-[0_16px_30px_-6px_rgba(0,0,0,0.15)] sm:max-w-175 sm:p-2.25 lg:max-w-185"
+      className="flex w-full max-w-150 items-center gap-2 rounded-full bg-white p-2 shadow-lg sm:max-w-175 sm:p-2.25 lg:max-w-185"
     >
       <Input
         type="search"
@@ -113,7 +112,7 @@ function HeroSearchForm({ searchQuery, onSearchQueryChange, onSubmit }) {
         onChange={(event) => onSearchQueryChange(event.target.value)}
         placeholder="Cari Gim : Valorant"
         aria-label="Cari gim berdasarkan nama"
-        className="h-12 rounded-full border-none bg-transparent px-4 text-base text-[#111827] shadow-none placeholder:text-[#6B7280] focus-visible:ring-2 focus-visible:ring-(--ring)/30 sm:h-14 sm:px-8.5 sm:text-xl"
+        className="h-12 rounded-full border-none bg-transparent px-4 text-base text-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-(--ring)/30 sm:h-14 sm:px-8.5 sm:text-xl"
       />
       <Button
         type="submit"
@@ -134,7 +133,7 @@ function HeroQuickSearches({ onQuickSearch }) {
           key={term}
           label={term}
           onClick={() => onQuickSearch(term)}
-          className="border border-white/50 bg-primary px-3 py-2 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(13,68,41,0.05)] backdrop-blur-[2px] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[color-mix(in srgb, var(--primary) 90%, black)] focus:ring-(--ring)/40 active:translate-y-0"
+          className="border border-white/50 bg-primary px-3 py-2 text-sm font-semibold text-white shadow-md backdrop-blur-[2px] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[color-mix(in srgb, var(--primary) 90%, black)] focus:ring-(--ring)/40 active:translate-y-0"
         />
       ))}
     </div>
@@ -161,7 +160,7 @@ function CheckerPattern({ className }) {
       className={cn('absolute h-35 w-50 sm:h-45 sm:w-75', className)}
       style={{
         backgroundImage:
-          'linear-gradient(90deg, rgba(75,189,171,0.72) 30px, transparent 30px), linear-gradient(rgba(75,189,171,0.72) 30px, transparent 30px)',
+          'linear-gradient(90deg, color-mix(in srgb, var(--secondary) 72%, transparent) 30px, transparent 30px), linear-gradient(color-mix(in srgb, var(--secondary) 72%, transparent) 30px, transparent 30px)',
         backgroundSize: '60px 60px',
         maskImage: 'linear-gradient(90deg, black, transparent)',
       }}
