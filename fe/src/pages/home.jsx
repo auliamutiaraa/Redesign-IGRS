@@ -1,6 +1,7 @@
 import { TRENDING_GAME_IDS } from '@/data/home-data';
 import { useGames } from '@/hooks/useGames';
 import { useBlogPosts } from '@/hooks/useBlogPosts';
+import { ScrollProgressBar } from '@/components/shared/scroll-progress-bar';
 import { HeroSection } from "@/components/home/hero-section";
 import { AboutSection } from "@/components/home/about-section";
 import { TrendingSection } from "@/components/home/trending-section";
@@ -24,6 +25,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden">
+      <ScrollProgressBar />
       <main id="main-content" role="main">
         <HeroSection />
         <AboutSection />

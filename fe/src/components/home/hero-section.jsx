@@ -6,16 +6,17 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { QUICK_SEARCHES } from '@/data/home-data';
+import { useReducedMotion } from 'motion/react';
 
 export function HeroSection() {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
+  const prefersReducedMotion = useReducedMotion();
 
   const handleSearch = useCallback(
     (event) => {
       event.preventDefault();
       const query = searchQuery.trim();
-
       navigate(query ? `/games?q=${encodeURIComponent(query)}` : '/games');
     },
     [navigate, searchQuery],
@@ -39,17 +40,32 @@ export function HeroSection() {
 
       <div className="relative z-20 mx-auto flex h-full max-w-7xl items-center px-4 pb-16 pt-24 sm:px-6 sm:pb-20 sm:pt-28 lg:px-8 lg:pb-35 lg:pt-35">
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
+          initial={prefersReducedMotion ? undefined : 'hidden'}
+          animate={prefersReducedMotion ? undefined : 'visible'}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
+          }}
           className="flex w-full max-w-190 flex-col items-start gap-6 sm:gap-8"
         >
-          <span className="inline-flex h-7 items-center gap-2 rounded-full border border-[var(--brand-purple)] bg-[var(--brand-purple)]/8 px-3 text-xs font-bold text-[var(--brand-purple)] backdrop-blur sm:px-4 sm:text-sm">
+          <motion.span
+            variants={{
+              hidden: { opacity: 0, x: -16, scale: 0.95 },
+              visible: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] } },
+            }}
+            className="inline-flex h-7 items-center gap-2 rounded-full border border-brand-purple bg-[var(--brand-purple)]/8 px-3 text-xs font-bold text-[var(--brand-purple)] backdrop-blur sm:px-4 sm:text-sm"
+          >
             <span className="h-2 w-2 rounded-full bg-[var(--brand-purple)]" />
             Portal Resmi Rating Gim Indonesia
-          </span>
+          </motion.span>
 
-          <div className="flex w-full flex-col gap-4 sm:gap-7.5">
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 30, scale: 0.97 },
+              visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.55, ease: [0.21, 0.47, 0.32, 0.98] } },
+            }}
+            className="flex w-full flex-col gap-4 sm:gap-7.5"
+          >
             <h1 className="max-w-190 text-[clamp(2.5rem,7vw,4.6rem)] font-extrabold leading-[0.9] tracking-[-0.02em] text-white">
               Tau <span className="text-popover-foreground">RATING</span> dulu
               <br />
@@ -60,15 +76,46 @@ export function HeroSection() {
               Kenali game yang tepat untuk anak sesuai rating. Platform terpercaya untuk membantu orang tua memilih
               konten game yang aman dan sesuai usia.
             </p>
-          </div>
+          </motion.div>
 
-          <HeroSearchForm
-            searchQuery={searchQuery}
-            onSearchQueryChange={setSearchQuery}
-            onSubmit={handleSearch}
-          />
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 30 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] } },
+            }}
+            className="w-full max-w-185"
+          >
+            <HeroSearchForm
+              searchQuery={searchQuery}
+              onSearchQueryChange={setSearchQuery}
+              onSubmit={handleSearch}
+            />
+          </motion.div>
 
-          <HeroQuickSearches onQuickSearch={handleQuickSearch} />
+          <motion.div
+            variants={{
+              visible: { transition: { staggerChildren: 0.05 } },
+            }}
+            className="flex flex-wrap gap-2 sm:gap-3"
+            role="group"
+            aria-label="Pencarian populer"
+          >
+            {QUICK_SEARCHES.map((term) => (
+              <motion.div
+                key={term}
+                variants={{
+                  hidden: { opacity: 0, y: 16, scale: 0.98 },
+                  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease: [0.21, 0.47, 0.32, 0.98] } },
+                }}
+              >
+                <CategoryChip
+                  label={term}
+                  onClick={() => handleQuickSearch(term)}
+                  className="border border-white/50 bg-primary px-3 py-2 text-sm font-semibold text-white shadow-md backdrop-blur-[2px] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[color-mix(in srgb, var(--primary) 90%, black)] focus:ring-(--ring)/40 active:translate-y-0"
+                />
+              </motion.div>
+            ))}
+          </motion.div>
         </motion.div>
       </div>
     </section>
@@ -78,11 +125,14 @@ export function HeroSection() {
 function HeroArtwork() {
   return (
     <>
-      <img
+      <motion.img
         src="/images/homepage/herosection.png"
         alt=""
         aria-hidden="true"
         draggable={false}
+        initial={{ scale: 1.05, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
         className="absolute inset-0 z-0 h-full w-full object-cover object-center"
       />
       <div
@@ -102,7 +152,7 @@ function HeroSearchForm({ searchQuery, onSearchQueryChange, onSubmit }) {
     <form
       onSubmit={onSubmit}
       role="search"
-      className="flex w-full max-w-150 items-center gap-2 rounded-full bg-white p-2 shadow-lg sm:max-w-175 sm:p-2.25 lg:max-w-185"
+      className="flex w-full items-center gap-2 rounded-full bg-white p-2 shadow-lg sm:p-2.25"
     >
       <Input
         type="search"
@@ -125,24 +175,15 @@ function HeroSearchForm({ searchQuery, onSearchQueryChange, onSubmit }) {
   );
 }
 
-function HeroQuickSearches({ onQuickSearch }) {
-  return (
-    <div className="flex flex-wrap gap-2 sm:gap-3" role="group" aria-label="Pencarian populer">
-      {QUICK_SEARCHES.map((term) => (
-        <CategoryChip
-          key={term}
-          label={term}
-          onClick={() => onQuickSearch(term)}
-          className="border border-white/50 bg-primary px-3 py-2 text-sm font-semibold text-white shadow-md backdrop-blur-[2px] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[color-mix(in srgb, var(--primary) 90%, black)] focus:ring-(--ring)/40 active:translate-y-0"
-        />
-      ))}
-    </div>
-  );
-}
-
 function HeroDecorations() {
   return (
-    <div className="pointer-events-none absolute inset-0 z-10 select-none overflow-hidden" aria-hidden="true">
+    <motion.div
+      className="pointer-events-none absolute inset-0 z-10 select-none overflow-hidden"
+      aria-hidden="true"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6, delay: 0.2 }}
+    >
       <CheckerPattern className="left-0 top-0 opacity-55" />
       <CheckerPattern className="bottom-16 left-0 opacity-35" />
       <DecorCross className="left-[16%] top-[10%] text-[var(--brand-purple)]/70" />
@@ -150,7 +191,7 @@ function HeroDecorations() {
       <DecorSquare className="left-[35%] top-[13%] border-[var(--brand-red)]/60" />
       <DecorSquare className="bottom-[28%] left-1/2 border-[var(--brand-red)]/60" />
       <DecorCircle className="bottom-[22%] left-[7%] border-[var(--brand-gray)]/80" />
-    </div>
+    </motion.div>
   );
 }
 

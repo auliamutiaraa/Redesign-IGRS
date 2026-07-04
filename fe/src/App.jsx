@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AppContextProvider } from "@/context/app-context";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -14,6 +15,11 @@ import { Footer } from "@/components/layout/footer";
 
 function AppContent() {
   const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   const showLayout = !['/login'].includes(location.pathname) &&
                      !location.pathname.startsWith('/dashboard') &&
                      !location.pathname.startsWith('/rating');

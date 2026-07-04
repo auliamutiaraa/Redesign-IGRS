@@ -1,5 +1,4 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useGames } from '@/hooks/useGames';
 import { StatisticCard } from '@/components/shared/statistic-card';
 import { RATING_DISPLAY, getRatingBadgePath } from '@/data/ratings-data';
@@ -8,8 +7,7 @@ import { ABOUT_ITEMS, REFERENCE_COUNTS } from '@/data/home-data';
 export function AboutSection() {
   const { data: gamesData } = useGames({});
   const games = gamesData?.data ?? [];
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-60px' });
+  const prefersReducedMotion = useReducedMotion();
 
   const countByRating = (ratingKey) => {
     return REFERENCE_COUNTS[ratingKey] ?? games.filter((g) => g.rating === ratingKey).length;
@@ -25,22 +23,32 @@ export function AboutSection() {
   }));
 
   return (
-    <section id="tentang" aria-labelledby="tentang-heading" className="bg-white py-16 lg:py-24" ref={ref}>
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="tentang" aria-labelledby="tentang-heading" className="bg-white py-16 lg:py-24">
+      <motion.div
+        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+        initial={prefersReducedMotion ? undefined : 'hidden'}
+        whileInView={prefersReducedMotion ? undefined : 'visible'}
+        viewport={{ once: true, margin: '-60px' }}
+        variants={{
+          visible: { transition: { staggerChildren: 0.12 } },
+        }}
+      >
         <motion.h2
           id="tentang-heading"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.45 }}
+          variants={{
+            hidden: { opacity: 0, y: 24 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] } },
+          }}
           className="mb-10 text-center text-[clamp(2rem,4vw,3.25rem)] font-black leading-tight text-transparent lg:mb-12 bg-gradient-to-r from-secondary to-[var(--accent-teal)] bg-clip-text"
         >
           Tentang IGRS
         </motion.h2>
 
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.08 }}
+          variants={{
+            hidden: { opacity: 0, y: 24 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.21, 0.47, 0.32, 0.98] } },
+          }}
           className="mb-8 rounded-[48px] bg-background border border-border/30 shadow-sm p-6 sm:p-9 lg:mb-10 lg:p-12"
         >
           <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
@@ -55,35 +63,42 @@ export function AboutSection() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-4 lg:gap-5">
-              {ABOUT_ITEMS.map((item, i) => (
+            <motion.div
+              variants={{
+                visible: { transition: { staggerChildren: 0.1 } },
+              }}
+              className="flex flex-col gap-4 lg:gap-5"
+            >
+              {ABOUT_ITEMS.map((item) => (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.18 + i * 0.1 }}
+                  variants={{
+                    hidden: { opacity: 0, x: 20 },
+                    visible: { opacity: 1, x: 0, transition: { duration: 0.4, ease: [0.21, 0.47, 0.32, 0.98] } },
+                  }}
                 >
                   <NumberedItem item={item} />
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.45, delay: 0.3 }}
+          variants={{
+            visible: { transition: { staggerChildren: 0.07 } },
+          }}
           className="grid gap-6 grid-cols-2 sm:gap-8 md:grid-cols-5 justify-items-center"
           role="list"
           aria-label="Statistik jumlah game per kategori rating"
         >
-          {ratingStats.map((stat, i) => (
+          {ratingStats.map((stat) => (
             <motion.div
               key={stat.id}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.35, delay: 0.35 + i * 0.07 }}
+              variants={{
+                hidden: { opacity: 0, scale: 0.95 },
+                visible: { opacity: 1, scale: 1, transition: { duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] } },
+              }}
               role="listitem"
             >
               <StatisticCard
@@ -95,7 +110,7 @@ export function AboutSection() {
             </motion.div>
           ))}
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

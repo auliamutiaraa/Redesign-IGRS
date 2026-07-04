@@ -33,13 +33,13 @@ export function RatingInfoHero({ content, badgeSrc }) {
     );
   }
 
-  if (content.icons) {
+  if (content.icons?.length > 0) {
     return (
       <div className="rounded-2xl bg-card p-6 shadow-[0_10px_64px_rgba(0,0,0,0.15)]">
         <div className="grid grid-cols-4 gap-x-[39px] gap-y-8">
           {content.icons.map((icon) => (
             <div key={icon.label} className="flex flex-col items-center gap-3">
-              <div className="flex h-[130px] w-[130px] items-center justify-center rounded-[18px] bg-muted">
+              <div className="flex h-32.5 w-[130px] items-center justify-center rounded-[18px] bg-muted">
                 <img src={icon.src} alt={icon.label} className="h-16 w-16 object-contain" />
               </div>
               <span className="text-xs font-semibold leading-5 text-muted-foreground text-center">
